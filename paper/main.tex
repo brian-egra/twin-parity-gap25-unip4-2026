@@ -1,0 +1,1009 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\hypersetup{
+  pdftitle={Two-Sided Localization of Twin-Prime Parity Defects, Zero-Exception Kloosterman Matrix Bounds via Unipotent Monodromy, and Structural Barriers for Bounded Prime Gaps},
+  pdfauthor={Brian Daley},
+  pdfsubject={Analytic Number Theory},
+  pdfcreator={},
+  pdfproducer={}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Ql}{\overline{\mathbb{Q}}_\ell}
+\newcommand{\Kl}{\operatorname{Kl}}
+\newcommand{\Unip}{\operatorname{Unip}}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\FT}{\operatorname{FT}}
+\newcommand{\sw}{\operatorname{sw}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title{\textbf{Two-Sided Localization of Twin-Prime Parity Defects,\\
+Zero-Exception Kloosterman Matrix Bounds via Unipotent Monodromy,\\
+and Structural Barriers for Bounded Prime Gaps}}
+\author{Brian Daley\\
+\small Egra\\
+\small \texttt{brian@egra.ai}}
+\date{December 2, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove five results on twin-prime parity defects, iterated Kloosterman-sum incidence operators, smooth-moduli prime distribution, and structural barriers for bounded gaps between primes, accompanied by exact rational and degree-$24$, $265$-bit interval-arithmetic certificates verifiable without external solvers.
+
+First, combining three published dispersion estimates—elementary Weil Type~I bounds, the Bombieri--Friedlander--Iwaniec bilinear estimate (1986, Theorem~$5^*$; Maynard, \emph{Mem.\ Amer.\ Math.\ Soc.}\ 306, 2025, Lemma~8.5), and Maynard's trilinear estimates (2025, Lemmas~20.4--20.7) driven by a forced two-sided Heath-Brown factorization—with the bound $2\min(x,y) + 5\max(x,y) \ge 4$ from our unrefereed companion preprint (Daley, December~2026, itself built on Deshouillers--Iwaniec and Kim--Sarnak), we unconditionally shrink the admissible support of Pouly's twin-prime critical-divisor parity-defect distribution $D$ (\texttt{hexagon:2611.01206v1}, November~2026) to
+\[
+  \mathcal{P}_3
+  := \Bigl\{ (x, y) \in \bigl[\tfrac{1}{2}, 1\bigr]^2 :
+     2a + 5b \ge 4 \;\wedge\; \bigl(7(a + b) \ge 8 \;\vee\; (11a + 2b \ge 7 \;\wedge\; 22a + 19b \ge 23)\bigr) \Bigr\}
+\]
+($a = \min(x,y)$, $b = \max(x,y)$). This widens the global reflection separation gap unconditionally from $2/13$ (Pouly) and $1/5$ (Daley) to $1/4$ (attained at $(13/24, 7/12)$, $+62.5\%$ over Pouly), lowers the opposite-sign diagonal criterion rate to $e^{(7/8)m}$, sharpens the edge vertex to $(1/2, 9/14)$ (widely unequal $\Lambda_j$ base $(5/14)^j$) and the equal-order $\Lambda_j$ base to $(55/288)^j$, and expands the excluded area in $[1/2, 1]^2$ to $197/21560 \approx 2.851 \times$ Pouly's excluded area. Second, we prove unconditionally that under these three dispersion inputs, every surviving Heath-Brown configuration at the diagonal vertex $(4/7, 4/7)$ reduces to a dyadically restricted piece of the open shifted ternary divisor correlation $\sum_{n \sim X} d_3(n)d_3(n+2)$.
+
+Third, using \emph{published} $\ell$-adic sheaf theory alone (with zero unrefereed inputs), we establish the exact one-dimensional unitary factorization $F_- D_p^{(h,\nu)} F_-^* = U_{-h\nu^{-1}} P_{\nu^2}^* \mathbf{B}_p P_{\nu^2} U_{-h\nu^{-1}}^*$ of the incidence Fourier modes of the September~2026 (revised October~3, 2026) UCLA prime-gaps bundle and prove unconditionally, with zero exceptional triples, that the third-step $q$-van der Corput Kloosterman matrix satisfies
+\[
+  \bigl|C^{(3)}_{a, b}(t_1, t_2, t_3; p)\bigr| \;\le\; C_3\, p^{11.5}
+  \qquad (\forall \text{ odd prime } p > 2,\; \forall\, t_1, t_2, t_3 \in \F_p^*,\; \forall\, a, b \in \F_p),
+\]
+with explicit threshold $p_0 = 41$. The proof rests on a self-contained four-term operator telescope $\mathbf{D}_p = \mathbf{L} - \mathbf{T}_{\mathrm{diag}} + \mathbf{R}_0$ onto a pure $\Kl_3$ convolution kernel whose dual Fourier transform $\Kl_4(-s)$ and Grothendieck--Ogg--Shafarevich rank equality (extended with $\sw_0$ at $t_1 = t_2$) force the $I_0$-monodromy at $w = 0$ to contain zero lisse $\Unip_1$ summands for \emph{all} $t_1, t_2 \in \F_p^*$, contradicting the explicitly derived wild slope-$1/3$ monodromy at the surviving shifted singularities.
+
+Fourth, keeping dependency boundaries strictly transparent, we inject Theorem~3 into the unrefereed September~2026 (revised October~3, 2026) UCLA bundle's incidence Type~II transfer, parametric Harman minorant, and five-prime addback framework. (a)~Without Hypothesis~A4 (using Polymath8a's published Theorem~2.8(v) Type~III bound together with those unrefereed UCLA Paper~1 and Paper~3 components), we obtain pure-prime level $\theta_{\mathrm{pure}} = 1439/2740 = 0.52518248\ldots > 21/40$ and many-prime bounds $H_m \ll \exp(3.80230\,m)$ (baseline) and $H_m \ll \exp(3.80135\,m)$ (with Theorem~3). (b)~Conditionally on both Hypothesis~A4 (Paper~4, Proposition~3.1) and those unrefereed UCLA Paper~1 and Paper~3 components, we obtain $\theta_H = 1593/3014 = 0.52853351\ldots > 93/176$ and $H_m \ll \exp(3.78440\,m)$.
+
+Fifth, we prove exact unconditional barriers explaining why $H_1 \le 176$ remains out of reach of incidence-operator refinements alone: even the conjectural full $S_\infty$ operator-norm limit $\|T_\nu\|_\op \ll E_1^{1/2} q$ caps out at $\theta_H = 327/616 \approx 0.530844 < 0.53204$, and linear endpoint weighting on any bipartite bad-pair conflict graph can never strictly beat $\mathrm{DHL}[k-1, 2]$, whereas a dynamic-level two-dimensional Selberg quadratic pair-exclusion sieve avoids the linear polytope obstruction.
+\end{abstract}
+
+\section{Introduction and Statement of Results}
+
+\subsection{Two-sided localization of twin-prime parity defects}
+
+Let $H_s(m) := \sum_{d \mid m} \mu(d)\,d^{-s}$ and $W_s(m) := \partial_s H_s(m) = -\sum_{d \mid m} \mu(d)(\log d)\,d^{-s}$ denote the analytic divisor weight and its logarithmic derivative, let $L := \log X$, $\E_X f := X^{-1} \sum_{X < n \le 2X} f(n)$, and let $\mathfrak{S} := 2 \prod_{p > 2}(1 - (p-1)^{-2})$ be the twin-prime singular series. Following Pouly~\cite{Pouly2026}, along any subsequence $X \to \infty$ the rescaled critical-divisor primitives
+\[
+  J_X(z, w) := \frac{L^2}{\mathfrak{S}}\,\E_X\bigl[H_{z/L}(n)\,H_{w/L}(n+2)\bigr],
+  \qquad
+  M_X(t, u) := \partial_z \partial_w J_X(t, u)
+\]
+converge locally uniformly to $zw + \mathcal{L} D(z, w)$ and $1 + F(t, u)$ with $F = \mathcal{L}(xyD)$, where $D$ is a compactly supported parity-defect distribution on $[1/2, 1]^2$. Pouly~\cite[Proposition~3.3]{Pouly2026} established the unconditional localization
+\[
+  \supp D \;\subset\; \mathcal{P}_{\mathrm{Pouly}}
+  := \bigl\{ (x, y) \in [\tfrac{1}{2}, 1]^2 : 7\min(x,y) + 6\max(x,y) \ge 7 \bigr\},
+\]
+and in our unrefereed companion preprint~\cite{Daley2026a} we applied Heath-Brown's identity to the longer modulus divisor together with Deshouillers--Iwaniec spectral estimates~\cite{DeshouillersIwaniec1982} and the Kim--Sarnak bound to shrink this unconditionally to
+\[
+  \supp D \;\subset\; \mathcal{P}_1
+  := \bigl\{ (x, y) \in [\tfrac{1}{2}, 1]^2 : 2\min(x,y) + 5\max(x,y) \ge 4 \bigr\}.
+\]
+In the present paper we combine $\mathcal{P}_1$ with a two-sided Heath-Brown decomposition driven by three classical published dispersion theorems—elementary Weil Type~I, Bombieri--Friedlander--Iwaniec~\cite[Theorem~$5^*$]{BFI1986} (in the form~\cite[Lemma~8.5]{Maynard2025}), and Maynard's trilinear estimates~\cite[Lemmas~20.4--20.7]{Maynard2025}—to excise both a single-sided Maynard wedge $W_2$ and a new two-sided Heath-Brown triangle $T_3$ reaching the global reflection gap $1/4$.
+
+\begin{theorem}[Unconditional Two-Sided Twin-Prime Parity-Defect Localization]\label{thm:parity}
+Let $a := \min(x, y)$ and $b := \max(x, y)$. Every subsequential critical-divisor parity-defect distribution $D$ of $J_X$ satisfies unconditionally
+\begin{equation}\label{eq:P3}
+\begin{aligned}
+  \supp D \;\subset\; \mathcal{P}_3
+  := \Bigl\{ (x, y) \in \bigl[\tfrac{1}{2}, 1\bigr]^2 :\;&
+     2a + 5b \ge 4 \;\wedge\; \bigl(7(a + b) \ge 8 \\
+     &\vee\; (11a + 2b \ge 7 \;\wedge\; 22a + 19b \ge 23)\bigr) \Bigr\}.
+\end{aligned}
+\end{equation}
+On the region $a \le b$, the lower boundary of $\mathcal{P}_3$ is the piecewise-linear chain with five exact rational vertices:
+\[
+  V_1 = \left(\tfrac{1}{2}, \tfrac{9}{14}\right), \quad
+  V_2 = \left(\tfrac{11}{21}, \tfrac{13}{21}\right), \quad
+  V_3 = \left(\tfrac{29}{55}, \tfrac{3}{5}\right), \quad
+  V_4 = \left(\tfrac{13}{24}, \tfrac{7}{12}\right), \quad
+  V_5 = \left(\tfrac{4}{7}, \tfrac{4}{7}\right).
+\]
+\end{theorem}
+
+\begin{corollary}[Quantitative Consequences of Theorem~\ref{thm:parity}]\label{cor:parity}
+Every subsequential limit $D$ and $F = \mathcal{L}(xyD)$ satisfies the following unconditional improvements over~\cite{Pouly2026} and~\cite{Daley2026a}, for a uniform distribution-order exponent $C > 0$:
+\begin{enumerate}
+  \item \textbf{Diagonal Laplace decay and reflection separation gap:} On $\mathcal{P}_3$, $\min_{(x,y)\in\mathcal{P}_3}(x + y) = 9/8$, attained uniquely (up to symmetry) at $V_4 = (13/24, 7/12)$. Consequently, for all $m \ge 0$,
+  \[
+    |F(m, m)| \;\ll\; (1 + m)^C e^{-(9/8)m},
+  \]
+  the reflection separation gap $2\min_{\mathcal{P}_3}(x+y) - 2$ widens from $2/13 \approx 0.15385$ (\cite{Pouly2026}) and $1/5 = 0.20000$ (\cite{Daley2026a}) to exactly $1/4 = 0.25000$ (a $+62.5\%$ gain over~\cite{Pouly2026}), and the opposite-sign diagonal criterion exponent improves from $e^{(12/13)m}$ and $e^{(9/10)m}$ to $e^{(7/8)m}$.
+  \item \textbf{Generalized von Mangoldt error bases:} For widely unequal orders (controlled by the edge vertex $V_1 = (1/2, 9/14)$), the exponential error base sharpens from $(5/12)^j$ (\cite{Pouly2026}) and $(2/5)^j$ (\cite{Daley2026a}) to $(5/14)^j \approx 0.35714^j$. For equal orders $j = k$, $\max_{(x,y)\in\mathcal{P}_3}(1-x)(1-y) = 55/288 \approx 0.19097$ (attained at $V_4$), sharpening the base from $36/169 \approx 0.21302$ (\cite{Pouly2026}) and $1/5 = 0.20000$ (\cite{Daley2026a}) to $(55/288)^j$.
+  \item \textbf{Excluded area in $[1/2, 1]^2$:} The exact area of $[1/2, 1]^2 \setminus \mathcal{P}_3$ is $197/21560 \approx 0.009137$, strictly enlarging the progression
+  \[
+    \frac{1}{312}\;\text{(\cite{Pouly2026})}
+    \;<\; \frac{1}{140}\;\text{(\cite{Daley2026a})}
+    \;<\; \frac{15}{1666}\;\text{(single-sided $\mathcal{P}_2$)}
+    \;<\; \frac{197}{21560}\;\text{(two-sided $\mathcal{P}_3$)},
+  \]
+  a factor of $7683/2695 \approx 2.851\times$ the area excluded in~\cite{Pouly2026}.
+\end{enumerate}
+\end{corollary}
+
+Our second theorem explains precisely why the diagonal vertex $V_5 = (4/7, 4/7)$ persists under the dispersion inputs (I1)--(I3) of Section~2.1.
+
+\begin{theorem}[Exact $(4/7, 4/7)$ Diagonal Obstruction]\label{thm:diag47}
+At the diagonal vertex $(u, v) = (4/7, 4/7)$, the Bombieri--Friedlander--Iwaniec forbidden interval $(A, B) = (u+v-1,\, (2-u-v)/3) = (1/7, 2/7)$ satisfies the exact coincidence $B = 2A$, while the elementary Weil Type~I threshold is $\frac{3}{2}u + v - 1 = 3/7$ and $3B - v = 2/7 > 0$. Consequently, every Heath-Brown factorization of $\mu(d_1)$ and $\mu(d_2)$ is unconditionally eliminated by elementary Weil Type~I and~\cite[Theorem~$5^*$]{BFI1986} except for the two boundary configurations
+\begin{align*}
+  d_i \;\in\; \Bigl\{ &\bigl(\text{single smooth factor } X^{3/7},\; M = X^{1/7}\bigr), \\
+                      &\bigl(\text{two smooth factors } X^{2/7}, X^{2/7},\; M = 1\bigr) \Bigr\}
+  \qquad (i = 1, 2).
+\end{align*}
+In particular, pairing the $(X^{2/7}, X^{2/7}, M=1)$ configuration on both sides with the free cofactors $m_1, m_2 \sim X^{3/7}$ yields a dyadically restricted piece (each factor constrained to scales $X^{2/7}, X^{2/7}, X^{3/7}$) of the open shifted ternary divisor correlation $\sum_{n \sim X} d_3(n)\,d_3(n+2)$, which also lies outside the range of Maynard's trilinear estimate~(I3).
+\end{theorem}
+
+\subsection{Zero-exception third-step Kloosterman matrix bound via dual unipotent monodromy}
+
+For an odd prime $p$, let $e_p(x) := e^{2\pi i x/p}$, let $K(u, v; p) := \sum_{x \in \F_p^*} e_p(ux + v\overline{x})$ be the classical Kloosterman sum, and let $\mathbf{B}_p \in \C^{p \times p}$ be the Hermitian matrix
+\begin{equation}\label{eq:Bp-def}
+  (\mathbf{B}_p)_{a, b} := \mathbf{1}_{a \neq b}\,\overline{K\!\left(\frac{a}{(a-b)^2}, 1; p\right)}\,K\!\left(\frac{b}{(a-b)^2}, 1; p\right)
+  \qquad (a, b \in \F_p).
+\end{equation}
+For $t \in \F_p$, let $(U_t)_{a,b} := \delta_{a,b}\,e_p(ta)$ be the unitary phase-modulation matrix, $(T_t f)(w) := f(w + t)$ the additive translation matrix, $(P_\lambda)_{a,b} := \delta_{b,\,\lambda a}$ the multiplicative permutation matrix ($\lambda \in \F_p^*$), and $(F_-)_{m,b} := p^{-1/2} e_p(-mb)$ the unitary discrete Fourier transform. Define the iterated $q$-van der Corput matrices recursively for $t_1, t_2, t_3 \in \F_p^*$:
+\begin{equation}\label{eq:C123-def}
+\begin{aligned}
+  C^{(1)}(t_1) &:= \mathbf{B}_p U_{t_1} \mathbf{B}_p, \qquad
+  C^{(2)}(t_1, t_2) := C^{(1)}(t_1)^* U_{t_2} C^{(1)}(t_1), \\
+  C^{(3)}(t_1, t_2, t_3) &:= C^{(2)}(t_1, t_2)^* U_{t_3} C^{(2)}(t_1, t_2).
+\end{aligned}
+\end{equation}
+Finally, for $h \in \F_p$ and $\nu \in \F_p^*$, let $D_p^{(h, \nu)} \in \C^{p \times p}$ be the incidence Fourier mode of~\cite[Section~3]{AstraSharifi2026P3}:
+\begin{equation}\label{eq:Dp-def}
+  \bigl(D_p^{(h, \nu)}\bigr)_{b, c}
+  := \sum_{e \in \F_p^*} \sum_{\substack{j \in \F_p \\ ej + e^2 b \neq 0,\, ej + e^2 c \neq 0}}
+     e_p\!\left(he + \nu j + \frac{1}{ej + e^2 c} - \frac{1}{ej + e^2 b}\right).
+\end{equation}
+
+\begin{theorem}[Unitary Factorization and Zero-Exception Third-Step Bound]\label{thm:unip4}
+The following hold unconditionally using \emph{only} published $\ell$-adic sheaf theory (Katz~\cite{Katz1988,Katz1990}, Laumon~\cite{Laumon1987}, Fu~\cite{Fu2010}, Abbes--Saito~\cite{AbbesSaito2010}, Deligne~\cite{Deligne1980}, and Sawin--Forey--Fres\'an--Kowalski~\cite{SFFK2023}), with zero unrefereed inputs:
+\begin{enumerate}
+  \item \textbf{Exact 1D unitary factorization:} For every odd prime $p$, every $h \in \F_p$, and every $\nu \in \F_p^*$,
+  \begin{equation}\label{eq:unitary-fact}
+    F_- \, D_p^{(h, \nu)} \, F_-^* \;=\; U_{-h\nu^{-1}}\, P_{\nu^2}^*\, \mathbf{B}_p\, P_{\nu^2}\, U_{-h\nu^{-1}}^*.
+  \end{equation}
+  In particular, all nonzero incidence modes $D_p^{(h, \nu)}$ are unitarily equivalent to the single matrix $\mathbf{B}_p$, and arbitrary sheared bilinear windows $W(e, j) = W_1(e)\,W_2(j - \alpha e)$ factor out as unitary diagonal conjugation $U_\alpha(\cdots)U_\alpha^*$.
+  \item \textbf{Steps~1 and~2 (zero exceptions):} For every odd prime $p > 2$, every $t_1, t_2 \in \F_p^*$, and every $a, b \in \F_p$,
+  \[
+    \bigl|C^{(1)}_{a, b}(t_1; p)\bigr| \;\le\; 64\,p^{5/2},
+    \qquad
+    \bigl|C^{(2)}_{a, b}(t_1, t_2; p)\bigr| \;\le\; C_2\,p^{5.5}
+  \]
+  for an absolute constant $C_2 > 0$.
+  \item \textbf{Step~3 (zero exceptions, explicit $p_0 = 41$):} There exists an absolute constant $C_3 > 0$ such that for \emph{every} odd prime $p > 2$, \emph{every} $(t_1, t_2, t_3) \in (\F_p^*)^3$, and \emph{every} $a, b \in \F_p$,
+  \begin{equation}\label{eq:C3-bound}
+    \bigl|C^{(3)}_{a, b}(t_1, t_2, t_3; p)\bigr| \;\le\; C_3\,p^{11.5}.
+  \end{equation}
+  The cohomological vanishing $H^2_c = 0$ holds with zero exceptional triples for every prime $p > 41$, while the finitely many primes $3 \le p \le 41$ are absorbed into $C_3$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Smooth-moduli prime distribution and bounded gaps between many primes}
+
+We maintain a strict separation between (i)~published refereed theorems, (ii)~the unrefereed September~2026 (revised October~3, 2026) UCLA bundle's incidence Type~II transfer, parametric Harman minorant, and five-prime addback (\cite{AstraSharifi2026P1,AstraSharifi2026P3}, which do \emph{not} use Hypothesis~A4), and (iii)~Hypothesis~A4 itself—the unrefereed finite-exceptional four-cycle Type~III estimate~\cite[Proposition~3.1]{AstraSharifi2026P4} (designated Hypothesis~A4 in~\cite{Daley2026a}; cf.\ the exponential-sum estimate over finite fields invoked in~\cite{AllahyarYianni2026}). Table~\ref{tab:deps} records the exact dependency status of every theorem in this paper.
+
+\begin{table}[t]
+\centering
+\caption{Exact dependency classification of Theorems~\ref{thm:parity}--\ref{thm:barriers} and comparison with standing benchmarks (December~2, 2026).}
+\label{tab:deps}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Result & Analytic / External Dependencies & Standing Benchmark & This Paper \\
+\midrule
+Thm.~\ref{thm:parity} ($\mathcal{P}_3$) & Unconditional (published Weil/BFI/Maynard & Gap $2/13$~\cite{Pouly2026}, $1/5$~\cite{Daley2026a} & Gap $1/4$, area $197/21560$ \\
+ & + unrefereed companion~\cite{Daley2026a} for $\mathcal{P}_1$) & & \\
+Thm.~\ref{thm:diag47} & 100\% unconditional (published only) & Open diagonal wall & Dyadic $d_3(n)d_3(n+2)$ barrier \\
+Thm.~\ref{thm:unip4} ($C^{(3)}$) & 100\% unconditional (published sheaf th.) & Rank-$4$ $\|D_p\|_\op$~\cite{AstraSharifi2026P3} & $|C^{(3)}| \le C_3 p^{11.5}$, $p_0=41$ \\
+Thm.~\ref{thm:Hm}(a) & Zero A4 (Thm.~\ref{thm:unip4} + Polymath8a~\cite{Polymath8a2014} & $\theta_{\mathrm{pure}} = 21/40$~\cite{Stadlmann2025}; & $\theta_{\mathrm{pure}} = 1439/2740$; \\
+ & + unrefereed Sept.\ 2026~\cite{AstraSharifi2026P1,AstraSharifi2026P3}) & $H_m$: $3.8075$~\cite{Stadlmann2025}, $3.80428$~\cite{Giraudin2026} & $H_m$: $3.80230$, $3.80135$ \\
+Thm.~\ref{thm:Hm}(b) & Conditional on Hypothesis~A4~\cite{AstraSharifi2026P4} & $\theta_H = 93/176$~\cite{AstraSharifi2026P3}; & $\theta_H = 1593/3014$; \\
+ & + unrefereed Sept.\ 2026~\cite{AstraSharifi2026P1,AstraSharifi2026P3} & $H_m$: $3.7877$~\cite{AstraSharifi2026P3}, $3.78532$~\cite{Daley2026a} & $H_m \ll \exp(3.78440\,m)$ \\
+Thm.~\ref{thm:barriers} & 100\% unconditional (exact $\Q$ + convex) & $H_1 \le 186$~\cite{OpenAI2026}, $180$~\cite{AllahyarYianni2026} & $S_\infty$ $327/616$; bipartite no-go \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Smooth-Moduli Distribution and Bounded Gaps Between Many Primes]\label{thm:Hm}
+Injecting Theorem~\ref{thm:unip4} via one-dimensional $A^3 B$ operator $q$-van der Corput differencing (and composite CRT averaging over prime factors dividing the shifts) into the unrefereed incidence dispersion transfer of~\cite[Sections~3--9]{AstraSharifi2026P3} improves the incidence Type~II cutoff from $5\gamma > \frac{3}{2} + 40\omega + 16\delta$ ($\beta^* = 3/4$) to
+\begin{equation}\label{eq:inc-type2-new}
+  137\,\gamma \;>\; 41 + 1096\,\omega + \frac{3885}{8}\,\delta
+  \qquad \bigl(\text{conservatively } \gamma > \tfrac{41}{137} + 8\omega + 4\delta,\;\; \beta^* = \tfrac{41}{55}\bigr),
+\end{equation}
+verified across the full ten-dimensional polytope in the eight nonnegative slacks $q_0, v_0, s_H, s_D, s_m$ and $w_1, t, g$ (both Cone~1 and Cone~2, with $B_{\mathrm{cone2}} \le -3/1096 < 0$). Pairing~\eqref{eq:inc-type2-new} with the unrefereed parametric Harman minorant~\cite[Theorem~11.1 and Proposition~10.1]{AstraSharifi2026P3}, the five-prime addback~\cite[Sections~4.2--4.5]{AstraSharifi2026P1}, and the published Baker--Irving/Stadlmann transfer~\cite{BakerIrving2017,Stadlmann2025}:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Zero Hypothesis~A4} (using Polymath8a's published Type~III bound~\cite[Theorem~2.8(v)]{Polymath8a2014}, $c < \frac{4}{9} - \frac{28}{9}\omega - \frac{2}{9}\delta$, together with the unrefereed September~2026 UCLA Paper~1 and Paper~3 components~\cite{AstraSharifi2026P1,AstraSharifi2026P3}):
+  \begin{itemize}
+    \item Pure primes to squarefree smooth moduli achieve level of distribution
+    \[
+      \theta_{\mathrm{pure}} \;=\; \frac{1439}{2740} \;=\; 0.52518248\ldots \;>\; \frac{21}{40} = 0.525000\quad\text{\cite{Stadlmann2025}}.
+    \]
+    \item Without Theorem~\ref{thm:unip4} (baseline~\cite{AstraSharifi2026P3} incidence Type~II + Polymath8a Type~III + five-prime addback), $H_m \ll \exp(3.80230\,m)$ ($C \le 3.802299557190521897$). With Theorem~\ref{thm:unip4} and~\eqref{eq:inc-type2-new},
+    \[
+      H_m \;\ll\; \exp(3.80135\,m) \qquad (C \;\le\; 3.801345111088693328),
+    \]
+    strictly improving both Stadlmann's refereed benchmark $3.8075$~\cite{Stadlmann2025} and Giraudin's $3.80428$~\cite{Giraudin2026} without invoking Hypothesis~A4.
+  \end{itemize}
+  \item[\textup{(b)}] \textbf{Conditional on Hypothesis~A4 and~\cite{AstraSharifi2026P1,AstraSharifi2026P3}} (combining~\eqref{eq:inc-type2-new} with~\cite[Proposition~3.1]{AstraSharifi2026P4} and the September~2026 UCLA bundle~\cite{AstraSharifi2026P1,AstraSharifi2026P3}):
+  \begin{itemize}
+    \item The Harman prime minorant achieves level of distribution
+    \[
+      \theta_H \;=\; \frac{1593}{3014} \;=\; 0.52853351\ldots \;>\; \frac{93}{176} = 0.52840909\ldots\quad\text{\cite{AstraSharifi2026P3}}.
+    \]
+    \item Bounded gaps between $m$ primes satisfy
+    \[
+      H_m \;\ll\; \exp(3.78440\,m) \qquad (C \;\le\; 3.784399138553953547),
+    \]
+    improving both $3.7877$~\cite{AstraSharifi2026P3} and $3.78532$~\cite{Daley2026a}.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Exact analytic and sieve barriers for \texorpdfstring{$H_1 \le 176$}{H1 <= 176}}
+
+Following the November~2026 conditional bound $H_1 \le 180$~\cite{AllahyarYianni2026} (whose Zenodo record states that it relies on a recently proposed estimate for exponential sums over finite fields, corresponding in this framework to~\cite[Proposition~3.1]{AstraSharifi2026P4}) and the unconditional bound $H_1 \le 186$~\cite{OpenAI2026}, the next minimal admissible tuple diameter is $H(38) = 176$. Our fifth theorem maps the exact analytic and combinatorial obstructions blocking $H_1 \le 176$.
+
+\begin{theorem}[Exact Structural Barriers for $H_1 \le 176$]\label{thm:barriers}
+The following hold unconditionally over $\Q$:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{7D unbalanced $S_\infty$ no-go barrier:} Even under the conjectural information-theoretic square-root limit $\|T_\nu\|_\op \ll E_1^{1/2} q$ for the one-dimensional incidence operator (where $\mathrm{Tr}(T_\nu T_\nu^*) \asymp E_1 q^3$), the seven-dimensional unbalanced polytope of~\cite[Section~8]{AstraSharifi2026P3} has exact oscillation exponent
+  \[
+    B_{S_\infty} \;=\; 1 - \frac{7}{2}\gamma + 28\omega - \frac{5}{2}q_0 - 2v_0 - 7s_H - \frac{1}{2}s_D - s_m,
+  \]
+  whose five slack coefficients are all nonpositive. This caps the incidence Type~II line at $\gamma > 2/7 + 8\omega$ ($\beta^* = 2/3$), pure primes at $\theta_{\mathrm{pure}} = 37/70 \approx 0.528571$, and Harman primes with four-cycle Type~III at
+  \[
+    \theta_H \;=\; \frac{327}{616} \;=\; 0.53084415\ldots
+  \]
+  which falls short of the empirical Polymath8b/fragment-sieve calibration threshold $\theta \approx 0.53204$ for $\mathrm{DHL}[38, 2]$ by $1151/962500$, showing that $H_1 \le 176$ cannot be reached through $T_\nu$ operator-norm bounds alone without also strengthening Type~III or the $k = 38$ sieve.
+  \item[\textup{(b)}] \textbf{Linear-weighting convexity no-go vs.\ dynamic-level quadratic pair-exclusion:} Given any admissible $k$-tuple $\mathcal{H} = \{h_1 < \dots < h_k\}$ and target diameter $D < h_k - h_1$, let $G_{\mathcal{H}, D}$ be the conflict graph of bad pairs $\{i, j\}$ with $|h_j - h_i| > D$. Whenever $G_{\mathcal{H}, D}$ is bipartite (verified explicitly for the minimal admissible tuples $39 \to 180$ with edge $\{(0,38)\}$, $39 \to 176$ with $\{(0,37),(0,38)\}$, and $40 \to 184$ with $\{(0,39)\}$), the linear-weighting Maynard--Tao ratio
+  \[
+    M_{\mathrm{lin}}(\mathcal{H}, D) := \max_{\substack{0 \le c_i \le 1 \\ c_i + c_j \le 1\;\forall (i,j)\in G}} \sup_F \frac{\sum_{i=1}^k c_i J_i(F)}{I(F)}
+  \]
+  is attained at an integral $0/1$ independent set of $G_{\mathcal{H}, D}$ and can never strictly beat $\mathrm{DHL}[k-1, 2]$. By contrast, retaining unit weights $c_i \equiv 1$ and subtracting $\sum_{(i,j)\in G} 1_{\PP}(n+h_i)1_{\PP}(n+h_j)$ via an elementary dynamic-level two-dimensional Selberg upper bound at level $R_2(s) = X^{1/2-\varepsilon}/R^s$ ($s \in [0, 1]$) incurs an $O(1)$ diagonal upper-bound factor $2\bigl(\frac{\theta/2}{1/2 - (\theta/2)s}\bigr)^2$ and bypasses the linear-polytope obstruction.
+\end{enumerate}
+\end{theorem}
+
+\section{Proof of Theorems~\texorpdfstring{\ref{thm:parity}}{1} and~\texorpdfstring{\ref{thm:diag47}}{2}}
+
+\subsection{Setup and the three published dispersion inputs}
+
+As in~\cite{Pouly2026} and~\cite{Daley2026a}, proving that a point $(u, v) \in [1/2, 1]^2$ with $u \le v$ lies outside $\supp D$ reduces by dyadic decomposition and smooth partitions of unity to obtaining an arbitrary log-power saving $O_A(X/(\log X)^A)$ (for every fixed $A > 0$) for the nonzero-frequency shifted-divisor sum
+\begin{equation}\label{eq:S-uv}
+  \mathcal{S}(u, v)
+  := \sum_{d_1 \sim X^u} \mu(d_1) \sum_{\substack{d_2 \sim X^v,\; m' \sim X^{1-v} \\ d_2 m' \equiv 2 \pmod{d_1}}}
+     \mu(d_2)\,\Phi\!\left(\frac{d_2 m'}{X}\right)
+     - \text{(main term)},
+\end{equation}
+uniformly on an open $\R^2$-neighborhood of $(u, v)$. Even $d_1 = 2d_1'$ are separated into $d_2 m'' \equiv 1 \pmod{d_1'}$ with $2 \nmid d_1'$, and any tiny prime factors $p \le X^{\delta_0}$ of $d_2$ or $m'$ are split off at scale $X^{\delta_0}$ into dyadic classes absorbed into the unrestricted cofactor sequence $\alpha_m$ with $O(X^{\delta_0})$ loss.
+
+Fix a small Heath-Brown cutoff $\delta > 0$ and expand $\mu(d_2)$ via Heath-Brown's identity~\cite{HeathBrown1982} into a bounded linear combination of convolutions $d_2 = b_1 \cdots b_s m_{2,0}$, where each $b_j \sim X^{\beta_j}$ is smooth with $\beta_j > \delta$ and $m_{2,0} \sim X^{M_2}$ is the product of all factors of size $\le X^\delta$ (each individually divisor-bounded and freely regroupable up to $O(\delta)$). We invoke strictly three classical published estimates on~\eqref{eq:S-uv} (writing exponents $\log_X$ for all variable scales):
+\begin{itemize}
+  \item \textbf{(I1) Elementary Weil Type~I:} If $d_2$ contains a smooth factor of exponent $\beta_j > \frac{3}{2}u + v - 1$, then Poisson summation modulo $d_1 \sim X^u$ and Weil's bound for Kloosterman sums save a power of $X$ (equivalently, swapping $d_1 \leftrightarrow d_2$ in $d_1 m_1 - d_2 m_2 = 2$, a smooth factor of $d_1$ of exponent $\alpha_i > \frac{3}{2}v + u - 1$ saves a power of $X$).
+  \item \textbf{(I2) BFI bilinear dispersion~\cite[Theorem~$5^*$]{BFI1986} / \cite[Lemma~8.5]{Maynard2025}:} With smooth cofactor $L = m' \sim X^{1-v}$ and modulus $Q = d_1 \sim X^u$, if any subset sum $K$ of the Heath-Brown exponents of $d_2$ lies strictly in the interval
+  \begin{equation}\label{eq:BFI-band}
+    A := u + v - 1 \;<\; K \;<\; \min\!\left(\frac{2 - u - v}{3},\; 2 - 2u - v\right),
+  \end{equation}
+  then $u < K + 1 - v$, $3K + u < 2 - v$, and $K + 2u < 2 - v$ all hold strictly, yielding an $O_A(X/(\log X)^A)$ saving. Swapping $d_1 \leftrightarrow d_2$ gives the symmetric forbidden interval $A_1 := u + v - 1 < K_1 < \min\bigl((2-u-v)/3,\, 2 - 2v - u\bigr)$ for subset sums of $d_1$.
+  \item \textbf{(I3) Maynard trilinear dispersion~\cite[Lemmas~20.4--20.7]{Maynard2025}:} Given a squarefree factored modulus $d_1 = Q_1 Q_2$ (automatic from $\mu(d_1)$, with $Q_1 \sim X^{q_1}$, $Q_2 \sim X^{q_2}$, $q_1 + q_2 = u$), three smooth factors $N_1 \le N_2 \le N_3$ (exponents $n_1 \le n_2 \le n_3$), and a general divisor-bounded cofactor $M \sim X^{M_2}$ ($M_2 + n_1 + n_2 + n_3 = 1$, allowing $M = 1$), Maynard's smooth trilinear dispersion estimates~\cite[Lemmas~20.4--20.6]{Maynard2025} (combined with divisor-bounded truncation~\cite[Lemma~8.7]{Maynard2025} as in~\cite[Proposition~11.1 and Lemma~20.7]{Maynard2025}) yield an $O_A(X/(\log X)^A)$ saving whenever
+  \begin{equation}\label{eq:Maynard-207}
+    Q_{2,\mathrm{lo}} := n_3 + M_2 + 3u - 2 \;<\; q_2 \;<\; 2\bigl(n_3 + 1 - M_2 - \tfrac{5}{2}u\bigr) =: Q_{2,\mathrm{hi}}.
+  \end{equation}
+\end{itemize}
+
+\subsection{Step 1: The single-sided Maynard wedge \texorpdfstring{$W_2$}{W2}}
+
+Define the open convex quadrilateral
+\[
+  W_2 := \Bigl\{ (u, v) \in \bigl[\tfrac{1}{2}, 1\bigr]^2 :
+         2u + 5v \ge 4,\;\; u < v,\;\; 7(u + v) < 8,\;\; 11u + 2v < 7 \Bigr\}.
+\]
+Its closure $\overline{W_2}$ has the four exact vertices $(1/2, 3/5)$, $(1/2, 9/14)$, $(11/21, 13/21)$, and $(9/17, 10/17)$. At every vertex—hence throughout $\overline{W_2}$ by linearity—we have $u < 4/7$ and the three strict inequalities
+\begin{equation}\label{eq:W2-aux}
+  5u + 2v < 4, \qquad u + 2v < 2, \qquad 19u + 16v < 20.
+\end{equation}
+(Indeed, $4 - 5u - 2v = \frac{2}{7}(8 - 7u - 7v) + 3(\frac{4}{7} - u) > 0$, $2 - u - 2v \ge 1/7 > 0$, and $20 - 19u - 16v = \frac{16}{7}(8 - 7u - 7v) + 3(\frac{4}{7} - u) > 0$; see Table~\ref{tab:parity-verts}.)
+
+Let $(u, v) \in W_2$, set $A := u + v - 1$ and $B := (2 - u - v)/3$, and note that $5u + 2v < 4$ implies $B < 2 - 2u - v$, so the BFI forbidden interval~\eqref{eq:BFI-band} is precisely $(A, B)$. Consider any Heath-Brown term of $\mu(d_2)$ not eliminated by (I1) or (I2):
+\begin{enumerate}
+  \item Since $7(u + v) < 8 \iff 2A < B$, the sum $S_{\le A}$ of all exponents $\le A$ must satisfy $S_{\le A} \le A$; otherwise greedy partial sums land strictly inside $(A, 2A] \subset (A, B)$ (for $\delta$ small enough), contradicting (I2).
+  \item Every remaining exponent exceeds $B$ (hence is smooth). Since $3B - v = 2 - u - 2v > 0$ by~\eqref{eq:W2-aux}, there are at most two factors $\ge B$.
+  \item There cannot be $0$ such factors (as $S_{\le A} \le A < v$), nor $1$ such factor (since $b_1 = v - S_{\le A} \ge 1 - u > \frac{3}{2}u + v - 1$ by $5u + 2v < 4$, which is eliminated by (I1)).
+  \item Thus $d_2 = b_1 b_2 m_{2,0}$ necessarily has \emph{exact} structure with two smooth factors $b_1 \ge b_2 \ge B$ and cofactor exponent $M_2 = v - b_1 - b_2 \le v - 2B = (2u + 5v - 4)/3$.
+  \item Apply (I3) with \emph{unfactored} modulus $Q_1 = d_1$, $Q_2 = 1$ ($q_2 = 0$), and the three smooth factors $\{1 - v, b_1, b_2\}$, so $n_3 = \max(1 - v, b_1)$:
+  \begin{itemize}
+    \item \emph{Lower condition $0 < Q_{2,\mathrm{hi}}$ (equivalently $M_2 + \frac{5}{2}u - 1 < n_3$):} Since $n_3 \ge 1 - v$ and $M_2 \le (2u + 5v - 4)/3$, we have
+    \[
+      M_2 + \frac{5}{2}u - 1 - (1 - v) \;\le\; \frac{19u + 16v - 20}{6} \;<\; 0
+    \]
+    by~\eqref{eq:W2-aux}.
+    \item \emph{Upper condition $Q_{2,\mathrm{lo}} < 0$ (equivalently $n_3 + M_2 + 3u < 2$):} If $n_3 = 1 - v$, then
+    \[
+      (1 - v) + M_2 + 3u - 2 \;\le\; \frac{11u + 2v - 7}{3} \;<\; 0
+    \]
+    on $W_2$. If instead $n_3 = b_1$, then $n_3 + M_2 = v - b_2 \le v - B$, so
+    \[
+      n_3 + M_2 + 3u - 2 \;\le\; v - \frac{2 - u - v}{3} + 3u - 2 \;=\; \frac{2}{3}(5u + 2v - 4) \;<\; 0
+    \]
+    by~\eqref{eq:W2-aux}.
+  \end{itemize}
+\end{enumerate}
+Hence every $(u, v) \in W_2$ enjoys an arbitrary log-power saving, excluding $W_2$ and shrinking $\mathcal{P}_1$ unconditionally to $\mathcal{P}_2 := \mathcal{P}_1 \setminus W_2$.
+
+\subsection{Step 2: The two-sided Heath-Brown triangle \texorpdfstring{$T_3$}{T3} and proof of Theorem~\texorpdfstring{\ref{thm:parity}}{1}}
+
+Now consider the open convex triangle
+\[
+  T_3 := \Bigl\{ (u, v) \in \bigl[\tfrac{1}{2}, 1\bigr]^2 :
+         2u + 5v \ge 4,\;\; 11u + 2v \ge 7,\;\; 22u + 19v < 23 \Bigr\},
+\]
+whose closure $\overline{T_3}$ has the three exact vertices $V_{\mathrm{int}} = (9/17, 10/17)$, $V_3 = (29/55, 3/5)$, and $V_4 = (13/24, 7/12)$. Evaluating linear functionals at these three vertices (Table~\ref{tab:parity-verts}) verifies that every point $(u, v) \in T_3$ satisfies
+\begin{equation}\label{eq:T3-aux}
+  \frac{1}{2} \le u < v < \frac{2}{3}, \quad
+  7(u + v) < 8, \quad
+  5u + 2v < 4, \quad
+  3u + 4v < 4, \quad
+  22u + 13v < 20.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:parity}]
+Fix $(u, v) \in T_3$. By~\eqref{eq:T3-aux}, $7(u+v) < 8$, $5u+2v < 4$, and $u + 2v < 2$ still hold strictly on $T_3$, so Steps~1--4 of Section~2.2 apply verbatim to $\mu(d_2)$: every surviving Heath-Brown term of $d_2$ has the forced form $d_2 = b_1 b_2 m_{2,0}$ with smooth $b_1 \ge b_2 \ge B = (2-u-v)/3$ and $M_2 \le (2u + 5v - 4)/3$.
+
+We simultaneously expand $\mu(d_1)$ by Heath-Brown's identity and apply (I1) and (I2) with the roles $d_1 \leftrightarrow d_2$ swapped in $d_1 m_1 - d_2 m_2 = 2$. Because $2u + 5v \ge 4$, we have $2 - 2v - u \le (2 - u - v)/3$, so the BFI forbidden interval for subset sums of $d_1$ is
+\[
+  (A_1, B_1) := \bigl(u + v - 1,\; 2 - 2v - u\bigr).
+\]
+Observe that $3u + 4v < 4$ from~\eqref{eq:T3-aux} is simultaneously equivalent to:
+\begin{itemize}
+  \item $2A_1 < B_1$, since $B_1 - 2A_1 = (2 - 2v - u) - 2(u + v - 1) = 4 - 3u - 4v > 0$; and
+  \item $2B_1 > u$, since $2B_1 - u = 4 - 3u - 4v > 0$.
+\end{itemize}
+Therefore, in any Heath-Brown term of $\mu(d_1)$ surviving (I2), the sum $S_{\le A_1}$ of all exponents $\le A_1$ must satisfy $S_{\le A_1} \le A_1 < u$, and there can be at most one factor $\ge B_1$. Since $S_{\le A_1} < u$, there is \emph{precisely one} smooth factor $a_1 \ge B_1$, forcing the exact two-sided factorization $d_1 = Q_1 Q_2$ with $Q_1 := a_1$ and $Q_2 := d_1 / a_1$ (the product of all remaining factors, with exponent $q_2 = S_{\le A_1}$).
+
+No subdivision of $Q_2$ is needed: greedy packing gives $q_2 \le A_1 = u + v - 1$, while (I1) on $d_1$ eliminates $a_1 > \frac{3}{2}v + u - 1$, forcing $q_2 = u - a_1 \ge 1 - \frac{3}{2}v$. (Note that $1 - \frac{3}{2}v \le u + v - 1 \iff 2u + 5v \ge 4$, so this interval is always nonempty on $T_3$.) Finally, we invoke (I3) with $Q_1 = a_1$, $Q_2 = d_1/a_1$, and smooth factors $\{1 - v, b_1, b_2\}$ ($n_3 = \max(1 - v, b_1)$):
+\begin{itemize}
+  \item \emph{Lower check $Q_{2,\mathrm{lo}} < q_2$:} If $n_3 = 1 - v$, then
+  \[
+    Q_{2,\mathrm{lo}} - \left(1 - \frac{3}{2}v\right)
+    \;\le\; \frac{11u + 2v - 7}{3} - \left(1 - \frac{3}{2}v\right)
+    \;=\; \frac{22u + 13v - 20}{6} \;<\; 0
+  \]
+  by~\eqref{eq:T3-aux}. If $n_3 = b_1$, we already saw $Q_{2,\mathrm{lo}} \le \frac{2}{3}(5u + 2v - 4) < 0 < 1 - \frac{3}{2}v \le q_2$.
+  \item \emph{Upper check $q_2 < Q_{2,\mathrm{hi}}$:} Since $n_3 \ge 1 - v$ and $M_2 \le (2u + 5v - 4)/3$,
+  \[
+    (u + v - 1) - Q_{2,\mathrm{hi}}
+    \;\le\; (u + v - 1) - \frac{20 - 19u - 16v}{3}
+    \;=\; \frac{22u + 19v - 23}{3} \;<\; 0
+  \]
+  on $T_3$.
+\end{itemize}
+Thus $Q_{2,\mathrm{lo}} < 1 - \frac{3}{2}v \le q_2 \le u + v - 1 < Q_{2,\mathrm{hi}}$ holds with uniform strict slack on every compact subset of $T_3$ (and across the seam $11u + 2v = 7$, since the argument never uses $11u + 2v \ge 7$, as well as across $2u + 5v = 4$ for $u < 13/24$). Combining $W_2$, $T_3$, and $\mathcal{P}_1$~\cite{Daley2026a} yields $\supp D \subset \mathcal{P}_3$.
+
+For Corollary~\ref{cor:parity}, evaluating $u + v$ on the five vertices $V_1, \dots, V_5$ (Table~\ref{tab:parity-verts}) gives minimum $9/8$ at $V_4 = (13/24, 7/12)$, whence reflection gap $2(9/8) - 2 = 1/4$ and opposite-sign rate $2 - 9/8 = 7/8$. For $(1-u)(1-v)$, restricting to the boundary segment $2u + 5v = 4$ gives $g(u) = \frac{1}{5}(1 - u)(1 + 2u)$ with $g'(u) = (1 - 4u)/5 < 0$ on $[13/24, 4/7]$, while on $22u + 19v = 23$ we have $g(u) = \frac{1}{19}(1-u)(22u - 4)$ with $g'(u) = (26 - 44u)/19 > 0$ on $[29/55, 13/24]$; similarly $g$ is bounded above by $52/275 < 55/288$ on $[1/2, 29/55]$. Thus $\max_{\mathcal{P}_3}(1-u)(1-v) = 55/288$ at $V_4$. Finally, integrating $2\int (v(u) - u)\dd u$ over the piecewise-linear upper envelope of $[1/2, 1]^2 \setminus \mathcal{P}_3$ yields the exact rational area $197/21560$ (Figure~\ref{fig:parity}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact rational verification of all vertices of $W_2$, $T_3$, and $\mathcal{P}_3$ (Theorem~\ref{thm:parity}).}
+\label{tab:parity-verts}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Vertex $(u, v)$ & $u + v$ & $(1-u)(1-v)$ & $8-7(u+v)$ & $4-5u-2v$ & $4-3u-4v$ & $20-22u-13v$ & $23-22u-19v$ \\
+\midrule
+$V_1 = (1/2,\, 9/14)$ & $8/7$ & $5/28$ & $0$ & $3/14$ & $-1/14$ & $9/14$ & $-3/14$ \\
+$V_2 = (11/21,\, 13/21)$ & $8/7$ & $80/441$ & $0$ & $1/7$ & $-1/21$ & $3/7$ & $-2/7$ \\
+$V_{\mathrm{int}} = (9/17,\, 10/17)$ & $19/17$ & $56/289$ & $3/17$ & $3/17$ & $1/17$ & $12/17$ & $3/17$ \\
+$V_3 = (29/55,\, 3/5)$ & $62/55$ & $52/275$ & $6/55$ & $9/55$ & $1/55$ & $3/5$ & $0$ \\
+$V_4 = (13/24,\, 7/12)$ & $\mathbf{9/8}$ & $\mathbf{55/288}$ & $1/8$ & $1/8$ & $1/24$ & $1/2$ & $0$ \\
+$V_5 = (4/7,\, 4/7)$ & $8/7$ & $9/49$ & $0$ & $0$ & $0$ & $0$ & $-3/7$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=42]
+  \begin{scope}[shift={(-0.5,-0.5)}]
+    \draw[thick,->] (0.5,0.5) -- (0.665,0.5) node[right,font=\scriptsize] {$x$};
+    \draw[thick,->] (0.5,0.5) -- (0.5,0.665) node[above,font=\scriptsize] {$y$};
+    \draw[dashed,gray!70] (0.5,0.5) -- (0.655,0.655);
+    \fill[gray!18] (0.5,0.5) -- (0.5,0.58333) -- (0.53846,0.53846) -- (0.58333,0.5) -- cycle;
+    \fill[blue!15] (0.5,0.58333) -- (0.5,0.6) -- (0.57143,0.57143) -- (0.53846,0.53846) -- cycle;
+    \fill[blue!15] (0.58333,0.5) -- (0.6,0.5) -- (0.57143,0.57143) -- (0.53846,0.53846) -- cycle;
+    \fill[green!22!black!18] (0.5,0.6) -- (0.5,0.64286) -- (0.52381,0.61905) -- (0.52941,0.58824) -- cycle;
+    \fill[green!22!black!18] (0.6,0.5) -- (0.64286,0.5) -- (0.61905,0.52381) -- (0.58824,0.52941) -- cycle;
+    \fill[red!30] (0.52941,0.58824) -- (0.52727,0.6) -- (0.54167,0.58333) -- cycle;
+    \fill[red!30] (0.58824,0.52941) -- (0.6,0.52727) -- (0.58333,0.54167) -- cycle;
+    \draw[gray!80,thin] (0.5,0.58333) -- (0.53846,0.53846) -- (0.58333,0.5);
+    \draw[blue!70!black,thin] (0.5,0.6) -- (0.57143,0.57143) -- (0.6,0.5);
+    \draw[red!75!black,thick]
+      (0.5,0.64286) -- (0.52381,0.61905) -- (0.52727,0.6) -- (0.54167,0.58333) -- (0.57143,0.57143)
+      -- (0.58333,0.54167) -- (0.6,0.52727) -- (0.61905,0.52381) -- (0.64286,0.5);
+    \draw[red!60!black,densely dotted,thick] (0.5,0.625) -- (0.625,0.5);
+    \foreach \px/\py in {0.5/0.64286, 0.52381/0.61905, 0.52727/0.6, 0.54167/0.58333, 0.57143/0.57143} {
+      \fill[red!75!black] (\px,\py) circle (0.0018);
+    }
+    \node[left,font=\tiny] at (0.5,0.64286) {$V_1(\frac{1}{2},\frac{9}{14})$};
+    \node[above right,font=\tiny] at (0.52381,0.61905) {$V_2(\frac{11}{21},\frac{13}{21})$};
+    \node[above right,font=\tiny,red!75!black] at (0.54167,0.585) {$V_4(\frac{13}{24},\frac{7}{12})$};
+    \node[above right,font=\tiny] at (0.57143,0.57143) {$V_5(\frac{4}{7},\frac{4}{7})$};
+    \node[left,font=\tiny,gray!80] at (0.5,0.58333) {$\frac{7}{12}$};
+    \node[left,font=\tiny,blue!70!black] at (0.5,0.6) {$\frac{3}{5}$};
+    \node[below,font=\tiny] at (0.5,0.5) {$\frac{1}{2}$};
+    \node[below,font=\tiny] at (0.6,0.5) {$\frac{3}{5}$};
+    \node[below,font=\tiny] at (0.64286,0.5) {$\frac{9}{14}$};
+    \node[font=\tiny,red!65!black,rotate=-45] at (0.605,0.513) {$x+y=\frac{9}{8}$};
+    \node[font=\scriptsize] at (0.615,0.615) {$\mathcal{P}_3$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Zoom on $[1/2, 0.66]^2$ showing the nested excluded parity-defect regions: Pouly~\cite{Pouly2026} (gray, area $1/312$), $\mathcal{P}_1$~\cite{Daley2026a} (blue, $1/140$), single-sided wedge $W_2$ (green, $15/1666$), and two-sided triangle $T_3$ (red, total excluded area $197/21560$). The dotted line $x + y = 9/8$ is tangent to $\mathcal{P}_3$ at $V_4 = (13/24, 7/12)$, giving global reflection gap $1/4$.}
+\label{fig:parity}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:diag47}]
+At $(u, v) = (4/7, 4/7)$, we have $A = u+v-1 = 1/7$, $B = (2-u-v)/3 = 2/7 = 2A$, and $2 - 2u - v = 2/7 = B$, while the elementary Weil Type~I cutoff is $\frac{3}{2}u + v - 1 = 3/7$ and $3B = 6/7 > 4/7 = v$. In any Heath-Brown factorization of $\mu(d_i)$ ($i \in \{1, 2\}$) surviving (I1) and (I2), every smooth factor lies in $[0, 1/7] \cup [2/7, 3/7]$ and there are at most two factors $\ge 2/7$. Moreover, the sum $S_{\le 1/7}$ of all exponents $\le 1/7$ cannot exceed $1/7$ (else greedy addition lands strictly in $(1/7, 2/7)$ unless every constituent hits the boundary $1/7$, in which case two of them sum to $2/7$, subsumed below). Since $v = 4/7 > 1/7$, there are either:
+\begin{itemize}
+  \item \emph{One factor $\ge 2/7$:} Then $b_1 = 4/7 - S_{\le 1/7} \ge 3/7$, forcing equality $b_1 = 3/7$ and $M = S_{\le 1/7} = 1/7$; or
+  \item \emph{Two factors $\ge 2/7$:} Then $b_1 + b_2 \ge 4/7 = v$, forcing equality $b_1 = b_2 = 2/7$ and $M = 0$.
+\end{itemize}
+In the second case on both sides, $d_1 = b_{1,1} b_{1,2}$ and $d_2 = b_{2,1} b_{2,2}$ each consist of two smooth variables of size $X^{2/7}$, while $m_1, m_2 \sim X^{3/7}$ are smooth; thus $n = b_{1,1} b_{1,2} m_1$ and $n + 2 = b_{2,1} b_{2,2} m_2$ form a dyadically restricted piece of $\sum_{n \sim X} d_3(n)\,d_3(n+2)$, and in~(I3) with $n_3 = 3/7$, $M_2 = 0$, $u = 4/7$ we have $Q_{2,\mathrm{lo}} = 1/7 > 0 = Q_{2,\mathrm{hi}}$, so the permissible $q_2$-interval $(Q_{2,\mathrm{lo}}, Q_{2,\mathrm{hi}})$ is empty.
+\end{proof}
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:unip4}}{3} (Zero-Exception Closure of \texorpdfstring{$C^{(3)}$}{C(3)})}
+
+\subsection{Exact 1D unitary factorization and the decomposition \texorpdfstring{$\mathbf{D}_p = \mathbf{L} - \mathbf{T}_{\mathrm{diag}} + \mathbf{R}_0$}{Dp = L - Tdiag + R0}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unip4}(1)]
+For $m, m' \in \F_p$, expanding $(F_- D_p^{(h, \nu)} F_-^*)_{m, m'} = p^{-1}\sum_{b,c} e_p(-mb + m'c)(D_p^{(h,\nu)})_{b,c}$ and substituting $u = ej + e^2 b$, $v = ej + e^2 c$ inside~\eqref{eq:Dp-def} gives $b = e^{-2}(u - ej)$ and $c = e^{-2}(v - ej)$, whence the $j$-exponent is $j(\nu + e^{-1}(m - m'))$. Summing over $j \in \F_p$ collapses the $e$-sum to the single solution $e = -(m - m')/\nu \in \F_p^*$ (so the diagonal $m = m'$ vanishes identically). On $m \neq m'$, the remaining $u$- and $v$-sums factor completely into
+\begin{align*}
+  e_p(he)\, &\overline{\sum_{u \in \F_p^*} e_p\!\left(\frac{m}{e^2}u + \frac{1}{u}\right)}
+  \sum_{v \in \F_p^*} e_p\!\left(\frac{m'}{e^2}v + \frac{1}{v}\right) \\
+  &= e_p\!\left(-\frac{h}{\nu}(m - m')\right)
+    \overline{K\!\left(\frac{\nu^2 m}{(m-m')^2}, 1; p\right)}
+    K\!\left(\frac{\nu^2 m'}{(m-m')^2}, 1; p\right).
+\end{align*}
+With $(P_\lambda)_{a, b} := \delta_{b, \lambda a}$, we have $(P_{\nu^2}^* \mathbf{B}_p P_{\nu^2})_{m, m'} = (\mathbf{B}_p)_{\nu^{-2} m, \nu^{-2} m'}$, which evaluates the Kloosterman arguments at $\frac{\nu^{-2} m}{(\nu^{-2}(m - m'))^2} = \frac{\nu^2 m}{(m - m')^2}$ and $\frac{\nu^2 m'}{(m - m')^2}$. Hence the right-hand side equals $\bigl(U_{-h\nu^{-1}} P_{\nu^2}^* \mathbf{B}_p P_{\nu^2} U_{-h\nu^{-1}}^*\bigr)_{m, m'}$, proving~\eqref{eq:unitary-fact}. For a sheared window $W(e, j) = W_1(e)\,W_2(j - \alpha e)$, expanding $W_2$ in additive harmonics $\nu$ multiplies each mode by $e_p(-\alpha \nu e) = e_p(\alpha(m - m'))$, which is unitary diagonal conjugation by $U_\alpha$.
+\end{proof}
+
+Now set $\mathbf{D}_p := D_p^{(0, 1)} = F_-^* \mathbf{B}_p F_-$ (the case $h = 0, \nu = 1$ of~\eqref{eq:unitary-fact}). Since $F_-^* U_t F_- = T_t$ (as $p^{-1}\sum_a e_p(wa + ta - aw') = \mathbf{1}_{w' = w + t}$), the dual vectors $K_a := F_-^* C^{(2)}(\cdot, a)$ satisfy the exact operator identity
+\begin{equation}\label{eq:Ka-dual}
+  K_a \;=\; \mathbf{D}_p\, T_{-t_1}\, \mathbf{D}_p\, T_{t_2}\, \mathbf{D}_p\, T_{t_1}\, \mathbf{D}_p\, \bigl(F_-^*[:, a]\bigr),
+  \qquad
+  C^{(3)}_{a, b}(t_1, t_2, t_3; p) \;=\; \sum_{w \in \F_p} \overline{K_a(w)}\,K_b(w + t_3).
+\end{equation}
+We establish an exact entrywise decomposition of $\mathbf{D}_p$ that isolates its pure $\Kl_3$ convolution core and supplies self-contained published-only norm bounds. Define $\Kl_3(t) := \sum_{X, Y \in \F_p^*} e_p(X + Y + t/(XY))$, $S_{\mathrm{diag}}(t) := \sum_{u \in \F_p^*} e_p(u - t u^{-2})$, and the three $p \times p$ matrices
+\begin{align*}
+  L_{b, c} &:= \mathbf{1}_{b,c\neq 0,\, b\neq c}\,\Kl_3\!\left(\frac{bc}{c - b}\right),
+  \qquad
+  (T_{\mathrm{diag}})_{b, c} := S_{\mathrm{diag}}(c - b), \\
+  (R_0)_{b, c} &:= \begin{cases}
+    -p, & b = c = 0, \\
+    1, & (b = 0 \neq c) \text{ or } (c = 0 \neq b), \\
+    0, & b, c \neq 0.
+  \end{cases}
+\end{align*}
+
+\begin{lemma}[Exact Decomposition and Self-Contained Published Norm Bounds]\label{lem:Dp-decomp}
+For every odd prime $p$,
+\begin{equation}\label{eq:Dp-decomp}
+  \mathbf{D}_p \;=\; \mathbf{L} - \mathbf{T}_{\mathrm{diag}} + \mathbf{R}_0,
+\end{equation}
+and the following unconditional operator-norm bounds hold using only elementary harmonic analysis and Katz~\cite[Theorem~4.1.1]{Katz1988}:
+\begin{enumerate}
+  \item $\|\mathbf{T}_{\mathrm{diag}}\|_\op \le 2p$ and $\|\mathbf{R}_0\|_\op \le \|\mathbf{R}_0\|_F = \sqrt{p^2 + 2(p-1)} < p + 1$, whence $\|\mathbf{D}_p - \mathbf{L}\|_\op \le 3p + 1 \le 4p$.
+  \item For $k(t) := \mathbf{1}_{t \neq 0}\,\Kl_3(-1/t)$ on $\F_p$, its discrete Fourier transform $\widehat{k}(s) := \sum_{t \in \F_p} k(t)\,e_p(st)$ equals $\widehat{k}(0) = -1$ at $s = 0$ and, for $s \in \F_p^*$,
+  \[
+    \widehat{k}(s) \;=\; \Kl_4(-s) \;:=\; \sum_{X,Y,Z \in \F_p^*} e_p\!\left(X + Y + Z - \frac{s}{XYZ}\right).
+  \]
+  Consequently $\|\mathbf{L}\|_\op \le 4p^{3/2}$, and by the triangle inequality (since $4p \le 3p^{3/2} \iff 16 \le 9p$ for all $p \ge 2$),
+  \[
+    \|\mathbf{D}_p\|_\op \;=\; \|\mathbf{B}_p\|_\op \;\le\; \|\mathbf{L}\|_\op + \|\mathbf{D}_p - \mathbf{L}\|_\op \;\le\; 4p^{3/2} + 4p \;\le\; 7p^{3/2}.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $b \neq c$, the change of variables $u = j + eb$, $v = j + ec$ bijectively maps $\{(e, j) \in \F_p^* \times \F_p : u, v \neq 0\}$ onto $\{(u, v) \in (\F_p^*)^2 : u \neq v\}$ with $e = (v-u)/(c-b)$, $j = (cu-bv)/(c-b)$, and $(ev)^{-1} - (eu)^{-1} = -(c-b)/(uv)$. Re-inserting the missing diagonal $u = v$ contributes $-S_{\mathrm{diag}}(c-b)$. For $b, c \neq 0$, substituting $X = \frac{c}{c-b}u$ and $Y = -\frac{b}{c-b}v$ evaluates the completed sum over $(u, v) \in (\F_p^*)^2$ as $\Kl_3(bc/(c-b))$. For $b = 0, c \neq 0$ (and symmetrically $c = 0, b \neq 0$), the completed sum is $\sum_{u \neq 0} e_p(u) \sum_{v \neq 0} e_p(-c/(uv)) = (-1)(-1) = 1$, giving $(D_p)_{0, c} = 1 - S_{\mathrm{diag}}(c)$. On the diagonal $b = c$,~\eqref{eq:Dp-def} gives $\sum_{e \neq 0}\sum_{j \neq -eb} e_p(j) = -(p-1)$ if $b = 0$ and $+1$ if $b \neq 0$, while $S_{\mathrm{diag}}(0) = -1$. Matching all cases proves~\eqref{eq:Dp-decomp}.
+
+Since $\mathbf{T}_{\mathrm{diag}}$ is circulant, its eigenvalues are
+\[
+  \sum_{t \in \F_p} S_{\mathrm{diag}}(t)\,e_p(st)
+  = \sum_{u \in \F_p^*} e_p(u) \sum_{t \in \F_p} e_p\bigl(t(s - u^{-2})\bigr)
+  = p \sum_{\substack{u \in \F_p^* \\ u^2 = s^{-1}}} e_p(u),
+\]
+which vanish at $s = 0$ and have modulus $\le 2p$ for all $s \in \F_p^*$, giving $\|\mathbf{T}_{\mathrm{diag}}\|_\op \le 2p$. The Frobenius norm of $\mathbf{R}_0$ is $\sqrt{p^2 + 2(p-1)} < p + 1$, giving $\|\mathbf{D}_p - \mathbf{L}\|_\op \le 3p + 1 \le 4p$.
+
+Under the unitary $\Gm$-inversion $u = -1/b$, $v = -1/c$ on $\ell^2(\F_p^*)$, we have $\frac{bc}{c-b} = -\frac{1}{u-v}$, so $(\mathbf{L} f)(-1/u) = (k * \tilde{f})(u)$ for $\tilde{f}(v) := \mathbf{1}_{v \neq 0}\,f(-1/v)$. For $s \in \F_p^*$, substituting $Z = st$ inside $\widehat{k}(s) = \sum_{X,Y,t \neq 0} e_p(X + Y - (XYt)^{-1} + st)$ yields $\Kl_4(-s)$, while $\widehat{k}(0) = (-1)^3 = -1$. By Katz's rank-$4$ Kloosterman bound $|\Kl_4(-s)| \le 4p^{3/2}$~\cite[Theorem~4.1.1]{Katz1988}, Plancherel yields $\|\mathbf{L}\|_\op = \max_s |\widehat{k}(s)| \le 4p^{3/2}$, and the triangle inequality yields $\|\mathbf{D}_p\|_\op \le 4p^{3/2} + 4p \le 7p^{3/2}$.
+\end{proof}
+
+\subsection{Elementary \texorpdfstring{$a = 0$ / $b = 0$}{a = 0 / b = 0} closure and operator telescopes}
+
+\begin{lemma}[Boundary Columns and Pure $\mathbf{L}$-Iterate Telescopes]\label{lem:telescope}
+Set
+\[
+  f_{2,a}^{\mathbf{L}} := \mathbf{L} T_{t_1} \mathbf{L}(F_-^*[:, a]),
+  \qquad
+  K_a^{\mathbf{L}} := \mathbf{L} T_{-t_1} \mathbf{L} T_{t_2} \mathbf{L} T_{t_1} \mathbf{L}(F_-^*[:, a]).
+\]
+For every odd prime $p$, every triple $(t_1, t_2, t_3) \in (\F_p^*)^3$, and every $a, b \in \F_p$:
+\begin{enumerate}
+  \item If $a = 0$ or $b = 0$, then $|C^{(3)}_{a, b}(t_1, t_2, t_3; p)| \le 1647086\,p^{11.5}$.
+  \item For Step~2, $\|F_-^* C^{(1)}[:, a] - f_{2, a}^{\mathbf{L}}\|_2 \le 44\,p^{2.5}$, and consequently
+  \begin{equation}\label{eq:telescope-C2}
+    \left| C^{(2)}_{z, a}(t_1, t_2; p) - \sum_{w \in \F_p} \overline{f_{2, z}^{\mathbf{L}}(w)}\,f_{2, a}^{\mathbf{L}}(w + t_2) \right|
+    \;\le\; 2860\,p^{5.5}.
+  \end{equation}
+  \item For Step~3, $\|K_a - K_a^{\mathbf{L}}\|_2 \le 2860\,p^{5.5}$, and consequently
+  \begin{equation}\label{eq:telescope-C3}
+    \left| C^{(3)}_{a, b}(t_1, t_2, t_3; p) - \sum_{w \in \F_p} \overline{K_a^{\mathbf{L}}(w)}\,K_b^{\mathbf{L}}(w + t_3) \right|
+    \;\le\; 7599020\,p^{11.5}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), since $K(0, 1; p) = -1$ and $|K(x^{-1}, 1; p)| \le 2\sqrt{p}$ (Weil),~\eqref{eq:Bp-def} gives $\|\mathbf{B}_p[:, 0]\|_2 \le 2p$. By Lemma~\ref{lem:Dp-decomp}(2), $\|\mathbf{B}_p\|_\op \le 7p^{3/2}$, so $\|C^{(2)}[:, 0]\|_2 \le (7p^{3/2})^3 (2p) = 686\,p^{5.5}$ and $\|C^{(2)}[:, b]\|_2 \le (7p^{3/2})^4 = 2401\,p^6$. Cauchy--Schwarz gives $|C^{(3)}_{0, b}| \le 686 \cdot 2401\,p^{11.5} = 1647086\,p^{11.5}$, and symmetrically for $b = 0$.
+
+For (2), writing $\mathbf{D}_p T_{t_1} \mathbf{D}_p - \mathbf{L} T_{t_1} \mathbf{L} = (\mathbf{D}_p - \mathbf{L}) T_{t_1} \mathbf{D}_p + \mathbf{L} T_{t_1} (\mathbf{D}_p - \mathbf{L})$ and using $\|\mathbf{D}_p - \mathbf{L}\|_\op \le 4p$, $\|\mathbf{D}_p\|_\op \le 7p^{3/2}$, $\|\mathbf{L}\|_\op \le 4p^{3/2}$ gives $\|F_-^* C^{(1)}[:, a] - f_{2, a}^{\mathbf{L}}\|_2 \le (4\cdot 7 + 4\cdot 4)\,p^{2.5} = 44\,p^{2.5}$. Since $\|F_-^* C^{(1)}[:, z]\|_2 \le 49\,p^3$ and $\|f_{2,a}^{\mathbf{L}}\|_2 \le 16\,p^3$, Cauchy--Schwarz yields~\eqref{eq:telescope-C2} with constant $44(49 + 16) = 2860$.
+
+For (3), telescoping the four factors $\mathbf{D}_p \mapsto \mathbf{L}$ in $K_a - K_a^{\mathbf{L}}$ gives
+\[
+  \|K_a - K_a^{\mathbf{L}}\|_2 \;\le\; 4(7^3 + 4\cdot 7^2 + 4^2\cdot 7 + 4^3)\,p^{5.5} \;=\; 2860\,p^{5.5}.
+\]
+Since $\|K_b\|_2 \le 7^4 p^6 = 2401\,p^6$ and $\|K_a^{\mathbf{L}}\|_2 \le 4^4 p^6 = 256\,p^6$, Cauchy--Schwarz yields~\eqref{eq:telescope-C3} with constant $2860(2401 + 256) = 7599020$.
+\end{proof}
+
+\subsection{Local Fourier dictionary, exact monodromy recursion, and the Dual \texorpdfstring{$w = 0$}{w = 0} Theorem}
+
+Table~\ref{tab:laumon-dict} summarizes the exact Laumon~\cite[Theorem~2.4.3(i)--(iii) and Proposition~2.4.2.3]{Laumon1987} and Katz~\cite[Theorem~7.4.4]{Katz1990} local Fourier transform dictionary for a middle-extension $\Ql$-sheaf $\mathcal{F}$ on $\A^1_{\F_p}$ without constant summands (identifying $\FT_\psi^{-1}$ with $\FT_{\bar{\psi}}$).
+
+\begin{table}[t]
+\centering
+\caption{Exact local Fourier transform dictionary (Laumon~\cite[Theorem~2.4.3]{Laumon1987}, Katz~\cite[Theorem~7.4.4]{Katz1990}). Under $\FT_\psi^{-1}$, $I_\infty$-slopes strictly less than $1$ map to $u = 0$ ($w = \infty$), never to $u = \infty$ ($w = 0$).}
+\label{tab:laumon-dict}
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Local piece of $\mathcal{F}$ & Local Fourier functor & Image in $\FT_\psi(\mathcal{F})$ \\
+\midrule
+$v = 0$: tame $\Unip_m$ ($m \ge 2$); $\Unip_1$ & $\mathcal{F}^{(0,\infty)}$ & $s = \infty$: tame $\Unip_{m-1}$; $0$ for $\Unip_1$ \\
+$v = 0$: wild slope $\lambda > 0$ (rank $r$) & $\mathcal{F}^{(0,\infty)}$ & $s = \infty$: wild slope $\frac{\lambda}{\lambda+1} \in (0, 1)$, rank $r + \sw_0$, shift $0$ \\
+$v = v_0 \in \Gm$: slope $\lambda \ge 0$ & $\mathcal{F}^{(v_0,\infty)}$ & $s = \infty$: $\mathcal{L}_\psi(v_0 s) \otimes (\text{slope } \frac{\lambda}{\lambda+1} < 1)$ \\
+$v = \infty$: tame $\Unip_k$ ($k \ge 1$) & $\mathcal{F}^{(\infty, 0)}$ & $s = 0$: tame $\Unip_{k+1}$ (plus lisse $\Unip_1^{\oplus d}$ from $H^1_c$) \\
+$v = \infty$: slope $\mu \in (0, 1)$ & $\mathcal{F}^{(\infty, 0)}$ & $s = 0$: wild slope $\frac{\mu}{1 - \mu} > 0$ \\
+$v = \infty$: $\mathcal{L}_\psi(\alpha v) \otimes (\text{slope } \mu < 1)$ & $\mathcal{F}^{(\infty, -\alpha)}$ & $s = -\alpha \in \Gm$: wild slope $\frac{\mu}{1 - \mu}$ (tame if $\mu = 0$) \\
+$v = \infty$: wild slope $\lambda > 1$ & $\mathcal{F}^{(\infty, \infty)}$ & $s = \infty$: wild slope $\frac{\lambda}{\lambda - 1} > 1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We first record the exact effect of the pure $\Kl_3$ convolution operator $\mathbf{L}$ on local monodromy at any finite nonzero singularity $w_0 \in \Gm$, using Laumon's local Fourier transform~\cite{Laumon1987}, Katz's local description of $\mathcal{K}l_n$~\cite[Theorem~7.4.3]{Katz1988}, and the explicit $\ell$-adic Legendre-transform formulas for local Fourier transforms proved by Fu~\cite{Fu2010} and Abbes--Saito~\cite{AbbesSaito2010}.
+
+\begin{lemma}[Exact Local Monodromy Recursion for $\mathbf{L}$ at $w_0 \in \Gm$]\label{lem:L-recursion}
+Let $p \ge 5$, let $\mathcal{F}$ be an $\ell$-adic complex on $\A^1_{\F_p}$ whose top-weight middle-extension piece is lisse outside a finite set $S$, and let $w_0 \in S \cap \Gm$. Write $\mathcal{K}l_3(-A/(w - w_0))$ for the rank-$3$ wild slope-$1/3$ $I_{w_0}$-representation with formal exponential phase $3\xi(-A/(w - w_0))^{1/3}$ ($\xi^3 = 1$, $A \in \overline{\F}_p^*$).
+\begin{enumerate}
+  \item[\textup{(A)}] \textbf{Tame input at $w_0$:} If $\mathcal{F}|_{I_{w_0}}$ is purely tame (all slopes $0$, nontrivial), then $(\mathbf{L}\mathcal{F})^{\mathrm{top}}|_{I_{w_0}}$ is
+  \[
+    (\text{lisse}) \;\oplus\; \Bigl(\mathcal{K}l_3\!\left(-\frac{w_0^2}{w - w_0}\right) \otimes \text{tame}\Bigr)
+  \]
+  (pure wild slope $1/3$ with amplitude $A = w_0^2$, and zero nontrivial tame monodromy).
+  \item[\textup{(B)}] \textbf{Wild slope-$1/3$ input at $w_0$:} If $\mathcal{F}|_{I_{w_0}} \cong (\text{lisse}) \oplus \bigoplus_j \bigl(\mathcal{K}l_3(-A_j/(w - w_0)) \otimes \text{tame}\bigr)$ (zero nontrivial tame monodromy), then $(\mathbf{L}\mathcal{F})^{\mathrm{top}}|_{I_{w_0}}$ has all non-lisse summands of the form $\mathcal{K}l_3(-A_{\mathrm{new}}/(w - w_0)) \otimes \text{tame}$ (or tame if $A_{\mathrm{new}} = 0$), where
+  \begin{equation}\label{eq:A-recursion}
+    A_{\mathrm{new}} \;=\; \bigl(\zeta_1 A_j^{1/4} + \zeta_2 \sqrt{w_0}\bigr)^4 \qquad (\zeta_1^4 = \zeta_2^4 = 1).
+  \end{equation}
+  In particular, if $\zeta_1 A_j^{1/4} + \zeta_2 \sqrt{w_0} \neq 0$ for every $j$ and all $\zeta_1^4 = \zeta_2^4 = 1$, then $(\mathbf{L}\mathcal{F})^{\mathrm{top}}|_{I_{w_0}}$ is $(\text{lisse}) \oplus (\text{pure wild slope } 1/3)$ with zero nontrivial tame monodromy.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $p \ge 5$, both $3$ and $4$ are invertible in $\F_p$, so the $[3]$- and $[4]$-Kummer covers are tame. Under $v = -1/w$, put $v_0 := -1/w_0 \in \Gm$ and $\eta := v - v_0 = \frac{1}{w_0^2}(w - w_0) + O((w - w_0)^2)$ (for slope $1/3 < 1$, the $O((w-w_0)^2)$ term perturbs $(-A/\eta)^{1/3}$ by an analytic $O((w-w_0)^{2/3})$ term that is trivial on $I_{w_0}$). By Lemma~\ref{lem:Dp-decomp}(2), $(\mathbf{L}\mathcal{F})(-1/u) = \FT_\psi^{-1}(\mathcal{K}l_4(-s) \otimes \FT_\psi(\tilde{\mathcal{F}})(s))(u)$ up to lower-weight constant terms, and by Table~\ref{tab:laumon-dict} the non-lisse $I_{v_0}$-monodromy of $\FT_\psi^{-1}(\cdot)$ comes solely from the linear-shift-$v_0$ $I_\infty$-constituents of $\mathcal{K}l_4(-s) \otimes \FT_\psi(\tilde{\mathcal{F}})(s)$. By Katz~\cite[Theorem~7.4.3]{Katz1988}, $\mathcal{K}l_4(-s)|_{I_\infty} \cong [4]_*\mathcal{L}_\psi(4(-s)^{1/4})$ has exact formal phase $4\zeta_2 (-s)^{1/4}$ ($\zeta_2^4 = 1$). Note throughout that unipotent or tame twists affect the wild local monodromy only through restriction to the wild inertia subgroup $P_{w_0}$ (or $P_\infty$), which is preserved by exactness of the local Fourier functors~\cite{Laumon1987,Fu2010}.
+
+For (A), since $\tilde{\mathcal{F}}|_{I_{v_0}}$ is tame, $\FT_\psi(\tilde{\mathcal{F}})|_{I_\infty}$ at linear shift $v_0$ is $\mathcal{L}_\psi(v_0 s) \otimes \text{tame}$. Tensoring with $\mathcal{K}l_4(-s)$ yields phase $v_0 s + 4\zeta_2(-s)^{1/4}$. By the explicit Legendre-transform formula for $\mathcal{F}^{(\infty, v_0)}$~\cite{Fu2010,AbbesSaito2010}, setting $t = -s$ gives stationary phase $\eta t + 4\zeta_2 t^{1/4}$, whose critical point $t^{1/4} = (-\zeta_2/\eta)^{1/3}$ has critical phase $3(-\eta^{-1})^{1/3}$ (cube $-27/\eta$), i.e.\ $\mathcal{K}l_3(-1/\eta) \otimes \text{tame}$. Pulling back via $\eta = (w - w_0)/w_0^2$ yields $\mathcal{K}l_3(-w_0^2/(w - w_0)) \otimes \text{tame}$.
+
+For (B), lisse summands of $\tilde{\mathcal{F}}$ at $v_0$ contribute nothing at shift $v_0$ to $\FT_\psi(\tilde{\mathcal{F}})$. On $\mathcal{K}l_3(-A_j/(w - w_0)) = \mathcal{K}l_3(-(A_j/w_0^2)/\eta)$, applying the explicit local Fourier formula for $\mathcal{F}^{(v_0, \infty)}$~\cite{Fu2010,AbbesSaito2010} to $v_0 s + s\eta + 3\xi(-A_j/(w_0^2\eta))^{1/3}$ gives critical phase
+\[
+  v_0 s + 4\zeta_1\left(\frac{A_j}{w_0^2}\right)^{1/4} (-s)^{1/4} \qquad (\zeta_1^4 = 1).
+\]
+Tensoring with $\mathcal{K}l_4(-s)$ adds $4\zeta_2(-s)^{1/4}$, producing combined phase $v_0 s + 4 B^{1/4}(-s)^{1/4}$ with $B^{1/4} := \zeta_1 (A_j/w_0^2)^{1/4} + \zeta_2$. Applying $\mathcal{F}^{(\infty, v_0)}$ via~\cite{Fu2010,AbbesSaito2010} yields $\mathcal{K}l_3(-B/\eta) \otimes \text{tame}$ (or tame if $B = 0$), and pulling back via $\eta = (w - w_0)/w_0^2$ yields $\mathcal{K}l_3(-w_0^2 B/(w - w_0)) \otimes \text{tame}$, where $A_{\mathrm{new}} = w_0^2 B = (\zeta_1 A_j^{1/4} + \zeta_2 \sqrt{w_0})^4$ (since $w_0^2 = (\sqrt{w_0})^4$).
+\end{proof}
+
+We now prove the unified dual $w = 0$ non-lisseness theorem, covering \emph{both} $t_1 \neq t_2$ and $t_1 = t_2$.
+
+\begin{proposition}[Unified Dual $w = 0$ Monodromy Theorem]\label{prop:unip4}
+Let $p > 2$, $a \in \F_p^*$, and $t_1, t_2 \in \F_p^*$. Set $f_0 := F_-^*[:, a]$, $f_1 := \mathbf{L} f_0$, $f_2 := \mathbf{L} T_{t_1} f_1$, $f_3 := \mathbf{L} T_{t_2} f_2$, $h_a^{\mathbf{L}} := T_{-t_1} f_3$, and $K_a^{\mathbf{L}} := \mathbf{L} h_a^{\mathbf{L}}$, and denote top-weight sheaf-theoretic parts by $(\cdot)^{\mathrm{top}}$. Then:
+\begin{enumerate}
+  \item \textbf{Singular loci:} $\Sing(f_2^{\mathrm{top}}) \subseteq \{0, -t_1\}$, $\Sing(h_a^{\mathbf{L}}) \subseteq \{+t_1, -t_2, t_1 - t_2\}$, and $\Sing(\mathcal{K}_a^{\mathrm{top}}) \subseteq \{0, +t_1, -t_2, t_1 - t_2\}$.
+  \item \textbf{Lisse case ($0 \notin \Sing(\mathcal{F})$):} Whenever $\mathcal{F} \in \{T_{t_1} f_1,\, T_{t_2} f_2,\, h_a^{\mathbf{L}}\}$ is lisse at $w = 0$ (in particular, always for $T_{t_1} f_1$, always for $T_{t_2} f_2$ when $t_1 + t_2 \neq 0$, and always for $h_a^{\mathbf{L}}$ when $t_1 \neq t_2$), the $I_0$-representation of $(\mathbf{L}\mathcal{F})^{\mathrm{top}}$ has the exact form
+  \begin{equation}\label{eq:I0-unip}
+    (\mathbf{L}\mathcal{F})^{\mathrm{top}}\big|_{I_0} \;\cong\; \Unip_4^{\oplus r} \;\oplus\; \Unip_3^{\oplus d} \;\oplus\; \Unip_2^{\oplus r}
+  \end{equation}
+  for nonnegative integers $r, d$. In particular, every irreducible summand is purely nontrivial tame unipotent at $w = 0$ (zero lisse $\Unip_1$ summands and zero wild slopes).
+  \item \textbf{Colliding case ($t_1 = t_2$, $p \ge 5$):} When $t_1 = t_2$, we have $0 = t_1 - t_2 \in \Sing(h_a^{\mathbf{L}})$ with $h_a^{\mathbf{L}}|_{I_0} \cong (\text{lisse}) \oplus (\mathcal{K}l_3(-t_1^2/w) \otimes \text{tame})$. Nevertheless, $\mathcal{K}_a^{\mathrm{top}}|_{I_0}$ \emph{still} has zero lisse $\Unip_1$ summands: every indecomposable summand of $\mathcal{K}_a^{\mathrm{top}}|_{I_0}$ is either nontrivial tame unipotent $\Unip_m$ ($m \in \{2, 3, 4\}$) or wild slope $1/3$ of the form $\mathcal{K}l_3(-t_1^2/w) \otimes \text{tame}$ (amplitude $A_0 = +t_1^2$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), for any complex $f$ lisse outside $S \subset \A^1$, the singularities of $x \mapsto \Kl_3(wx/(x-w))\,f(x)$ collide only at $w \in S \cup \{0\}$ (by Deligne--Laumon semicontinuity, as $x \mapsto wx/(x-w)$ has constant ramification at $0, w, \infty$ for $w \in \Gm$), so $\Sing(\mathbf{L} f) \subseteq \Sing(f) \cup \{0\}$, while $\Sing(T_t f) = \Sing(f) - t$. Tracing right-to-left from $\Sing(f_0) = \emptyset$:
+\begin{align*}
+  \Sing(f_1) &\subseteq \{0\}, &
+  \Sing(T_{t_1} f_1) &\subseteq \{-t_1\}, \\
+  \Sing(f_2) &\subseteq \{0, -t_1\}, &
+  \Sing(T_{t_2} f_2) &\subseteq \{-t_2, -t_1 - t_2\}, \\
+  \Sing(f_3) &\subseteq \{0, -t_2, -t_1 - t_2\}, &
+  \Sing(h_a^{\mathbf{L}}) &\subseteq \{+t_1, -t_2, t_1 - t_2\},
+\end{align*}
+and applying $\mathbf{L}$ once more gives $\Sing(\mathcal{K}_a^{\mathrm{top}}) \subseteq \{0, +t_1, -t_2, t_1 - t_2\}$.
+
+For (2) and (3) together, let $\mathcal{F}$ be one of the three inputs, put $\tilde{h}(v) := \mathcal{F}(-1/v)$ (extended by zero at $v = 0$), and note that by Lemma~\ref{lem:Dp-decomp}(2) the $s = 0$ constant term in $(\mathbf{L}\mathcal{F})(-1/u) = (k * \tilde{h})(u)$ has $L^\infty$-norm $\le p^{-1/2}\|\mathcal{F}\|_2$ and hence $\ell^2$-norm $\le \|\mathcal{F}\|_2$, which for $K_a^{\mathbf{L}}$ contributes at most $64\,p^{4.5} \cdot 256\,p^6 = 16384\,p^{10.5}$ (weight $\le 8 < 11$). On $\Gm$, put $\mathcal{G}(s) := \mathcal{K}l_4(-s) \otimes \FT_\psi(\tilde{h})(s)$ (top weight $w_0 + 4$, e.g.\ $12$ for $K_a^{\mathbf{L}}$; any constant direct summand of $\tilde{h}$ creates only a skyscraper at $s = 0$ invisible on $\Gm$, and any top-weight skyscraper $\delta_{w, w_0}$ of $\mathcal{F}$ at $w_0 \neq 0$ contributes $\mathcal{L}_\psi(v_0 s)$, which is $\Unip_1$ at $s = 0$ and slope $1$ at $s = \infty$):
+\begin{itemize}
+  \item \textbf{In Case (2) ($\mathcal{F}$ lisse at $w = 0$):} $\tilde{h}$ is lisse at $v = \infty$ ($\Unip_1^{\oplus r_0}$). By Table~\ref{tab:laumon-dict}, $\FT_\psi(\tilde{h})$ is lisse on $\Gm$, has all $I_\infty$-slopes $\le 1$, and has $\FT_\psi(\tilde{h})|_{I_0} \cong \Unip_1^{\oplus d} \oplus \Unip_2^{\oplus r}$. Tensoring with $\mathcal{K}l_4(-s)$ (lisse on $\Gm$, $\Unip_4$ at $0$, pure slope $1/4 < 1$ at $\infty$~\cite[Theorem~7.4.3]{Katz1988}) preserves lisseness on $\Gm$ and $I_\infty$-slopes $\le 1$, while $\mathrm{SL}_2$ Clebsch--Gordan gives
+  \[
+    \mathcal{G}^{\mathrm{top}}\big|_{I_0} \;\cong\; T := \Unip_5^{\oplus r} \;\oplus\; \Unip_4^{\oplus d} \;\oplus\; \Unip_3^{\oplus r} \;=:\; \bigoplus_{i=1}^B \Unip_{m_i} \qquad (m_i \in \{3, 4, 5\}).
+  \]
+  \item \textbf{In Case (3) ($t_1 = t_2$, $p \ge 5$):} Applying (2) to $f_2$ shows $f_2|_{I_0}$ is purely tame ($\Unip_{2,3,4}$), so $T_{t_1} f_2$ is purely tame at $-t_1$. By Lemma~\ref{lem:L-recursion}(A), $f_3|_{I_{-t_1}}$ is $(\text{lisse}) \oplus (\mathcal{K}l_3(-t_1^2/(w + t_1)) \otimes \text{tame})$, whence $h_a^{\mathbf{L}} = T_{-t_1} f_3$ satisfies $h_a^{\mathbf{L}}|_{I_0} \cong (\text{lisse}) \oplus (\mathcal{K}l_3(-t_1^2/w) \otimes \text{tame})$. Inverting $v = -1/w$ gives $\tilde{h}|_{I_\infty} \cong \Unip_1^{\oplus r_0} \oplus (\mathcal{K}l_3(+t_1^2 v) \otimes \text{tame})$, whose $I_\infty$-slopes lie in $\{0, 1/3\} \subset [0, 1)$! Hence $\FT_\psi(\tilde{h})$ is \emph{still} lisse on $\Gm$ with all $I_\infty$-slopes $\le 1$. By the explicit local Fourier formula for $\mathcal{F}^{(\infty, 0)}$~\cite{Fu2010,AbbesSaito2010} (Table~\ref{tab:laumon-dict}), $\mathcal{K}l_3(+t_1^2 v)$ (phase $3\xi(t_1^2 v)^{1/3}$) transforms at $s = 0$ to wild slope $\frac{1/3}{1 - 1/3} = 1/2$ with Legendre phase $2(-t_1^2/s)^{1/2}$, i.e.\ $\mathcal{K}l_2(-t_1^2/s) \otimes \text{tame}$. Tensoring with $\mathcal{K}l_4(-s)$ yields $\mathcal{G}^{\mathrm{top}}$ lisse on $\Gm$ with all $I_\infty$-slopes $\le 1$ and
+  \[
+    \mathcal{G}^{\mathrm{top}}\big|_{I_0} \;\cong\; T \;\oplus\; W,
+    \qquad
+    W := \mathcal{K}l_2(-t_1^2/s) \otimes \Unip_4 \otimes \text{tame} \quad (\text{pure wild slope } 1/2).
+  \]
+\end{itemize}
+In \emph{both} Cases~(2) and~(3) (setting $W = 0$ in Case~(2)):
+\begin{itemize}
+  \item \textbf{Weight drop of $j_! \mathcal{G}^{\mathrm{top}} \to j_* \mathcal{G}^{\mathrm{top}}$:} Since $W$ is purely wild, $W^{I_0} = 0$. On $T$, every Jordan block has $m_i \in \{3, 4, 5\}$, so by Deligne's monodromy-weight theorem~\cite[Theorem~1.8.4]{Deligne1980}, $(T)^{I_0} = \ker(N)$ lies in weight $\le (w_0 + 4) - 2 = w_0 + 2$, transforming under $\FT_\psi^{-1}$ (dividing by $p$) to a constant sheaf of weight $\le w_0 < w_0 + 3$, invisible in $(\mathbf{L}\mathcal{F})^{\mathrm{top}}$.
+  \item \textbf{Exact Grothendieck--Ogg--Shafarevich rank equality at $u = \infty$ ($w = 0$):} Because $j_* \mathcal{G}^{\mathrm{top}}$ is lisse on $\Gm$ with all $I_\infty$-slopes $\le 1$, for generic $u \in \Gm$ the sheaf $\mathcal{N} := j_* \mathcal{G}^{\mathrm{top}} \otimes \mathcal{L}_\psi(-us)$ has $\sw_\infty(\mathcal{N}) = \rank(T) + \rank(W)$, $\sw_0(\mathcal{N}) = \sw_0(W)$, and $\dim \mathcal{N}_0 = \dim T^{I_0} = B$. Hence Grothendieck--Ogg--Shafarevich on $\A^1 = \Gm \cup \{0\}$ gives
+  \[
+    \rank\bigl(\FT_\psi^{-1}(j_* \mathcal{G}^{\mathrm{top}})\bigr)
+    \;=\; -\chi_c(\A^1, \mathcal{N})
+    \;=\; \bigl(\rank(T) - B\bigr) + \bigl(\rank(W) + \sw_0(W)\bigr).
+  \]
+  On the other hand, by~\cite{Laumon1987,Fu2010,AbbesSaito2010} (Table~\ref{tab:laumon-dict}), $\FT_\psi^{-1}(j_* \mathcal{G}^{\mathrm{top}})|_{I_\infty}$ contains $\mathcal{F}^{(0,\infty)}(T) \oplus \mathcal{F}^{(0,\infty)}(W)$, where $\mathcal{F}^{(0,\infty)}(T) \cong \bigoplus_{i=1}^B \Unip_{m_i - 1}$ has rank $\rank(T) - B$, and $\mathcal{F}^{(0,\infty)}(W)$ has rank $\rank(W) + \sw_0(W)$ and pure slope $\frac{1/2}{1 + 1/2} = 1/3$ with Legendre phase $-3\beta u^{1/3}$ ($\beta^3 = -t_1^2$, cube $+27 t_1^2 u = -27 t_1^2 / w$), i.e.\ $\mathcal{K}l_3(-t_1^2/w) \otimes \text{tame}$ (by exactness of $\mathcal{F}^{(0,\infty)}$ on the unipotent twist $\Unip_4$ restricted to wild inertia $P_0$). Exact equality of ranks forces
+  \[
+    \FT_\psi^{-1}(j_* \mathcal{G}^{\mathrm{top}})\big|_{I_\infty}
+    \;\cong\; \mathcal{F}^{(0,\infty)}(T) \;\oplus\; \mathcal{F}^{(0,\infty)}(W)
+  \]
+  with zero leftover rank (hence zero lisse $\Unip_1$ summands). Pulling back via $u = -1/w$ proves both~(2) and~(3).
+\end{itemize}
+\end{proof}
+
+\subsection{Zero-exception completion of Theorem~\texorpdfstring{\ref{thm:unip4}}{3}(2)--(3) (\texorpdfstring{$p_0 = 41$}{p0 = 41})}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unip4}(2)]
+For Step~1, fix $a, b \in \F_p$ and $t_1 \in \F_p^*$. The entry
+\[
+  C^{(1)}_{a, b}(t_1) \;=\; \sum_{x \notin \{a, b\}} \mathcal{T}_{a, b}(x)\,e_p(t_1 x)
+\]
+is the trace sum on $U = \A^1 \setminus \{a, b\}$ of $\mathcal{F} := \mathcal{K}_{a,b} \otimes \mathcal{L}_\psi(t_1 x)$, where $\mathcal{K}_{a,b}$ is the tensor product of four pullbacks of the rank-$2$ Kloosterman sheaf $\mathcal{K}l_2$ along the rational maps $a/(a-x)^2$, $x/(a-x)^2$, $x/(x-b)^2$, and $b/(x-b)^2$. As $x \to \infty$, all four maps vanish; since $\mathcal{K}l_2$ is tame at $0$~\cite[Theorems~7.4.1 and~7.4.3]{Katz1988}, $\mathcal{K}_{a,b}$ is tame at $\infty$ while $\mathcal{L}_\psi(t_1 x)$ has pure slope $1 > 0$. Thus $H^2_c(U_{\overline{\F}_p}, \mathcal{F}) = 0$ identically, Grothendieck--Ogg--Shafarevich gives $\dim H^1_c \le 64$, and Deligne's Weil~II~\cite{Deligne1980} yields $|C^{(1)}_{a,b}(t_1)| \le 64\,p^{5/2}$ for all $p > 2$, $t_1 \in \F_p^*$, and $a, b \in \F_p$.
+
+For Step~2, the single prime $p = 3$ is trivially absorbed into $C_2$ ($|C^{(2)}_{z,a}| \le 7^4 \cdot 3^6$), so assume $p \ge 5$. By Lemma~\ref{lem:telescope}(2) it suffices to bound $\sum_w \overline{f_{2, z}^{\mathbf{L}}(w)}\,f_{2, a}^{\mathbf{L}}(w + t_2)$ for $z, a \in \F_p^*$ (the cases $z = 0$ or $a = 0$ give $|C^{(2)}_{z, a}| \le 2p \cdot 7p^{3/2} \cdot 49p^3 = 686\,p^{5.5}$ by Cauchy--Schwarz). By Proposition~\ref{prop:unip4}(1)--(2), $\Sing(f_{2, a}^{\mathrm{top}}) \subseteq \{0, -t_1\}$ and $f_{2, a}^{\mathrm{top}}|_{I_0}$ is purely nontrivial tame unipotent ($\Unip_{2,3,4}$). On the other hand, since $f_1 = \mathbf{L} f_0$ is purely tame at $0$ (by Lemma~\ref{lem:Dp-decomp}(2), $\tilde{f}_0(v) = \mathcal{L}_\psi(-a/v) \implies \FT_\psi(\tilde{f}_0)(s) = \mathcal{K}l_2(-as)$, giving $f_1|_{I_0} \cong \Unip_4 \oplus \Unip_2$), $T_{t_1} f_1$ is purely tame at $-t_1$, so by Lemma~\ref{lem:L-recursion}(A), $f_{2, a}^{\mathrm{top}}|_{I_{-t_1}}$ is $(\text{lisse}) \oplus (\text{pure wild slope } 1/3)$ with zero nontrivial tame monodromy! Hence no irreducible summands $M \subset f_{2, z}^{\mathrm{top}}$ and $N \subset f_{2, a}^{\mathrm{top}}$ can satisfy $M \cong T_{t_2}^* N$ for any $t_2 \in \F_p^*$ (else $N|_{I_{+t_2}} \cong M|_{I_0}$ would have nontrivial tame monodromy at $+t_2 \neq 0$, impossible). Thus $H^2_c = 0$ for all $p \ge 5$ and $t_1, t_2 \in \F_p^*$, and uniform complexity~\cite{SFFK2023} plus Weil~II yields $|C^{(2)}_{z, a}(t_1, t_2)| \le C_2\,p^{5.5}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unip4}(3)]
+For $3 \le p \le 41$, Lemma~\ref{lem:Dp-decomp}(2) gives the trivial bound $|C^{(3)}_{a, b}| \le \|K_a\|_2 \|K_b\|_2 \le 7^8 p^{12} \le 7^8 \sqrt{41}\,p^{11.5}$, absorbed into $C_3$. Assume now $p > 41$. By Lemma~\ref{lem:telescope}(1) and~(3), we may assume $a, b \in \F_p^*$ and replace $K_a, K_b$ by $K_a^{\mathbf{L}}, K_b^{\mathbf{L}}$ at cost $\le 7599020\,p^{11.5}$. By Deligne's Weil~II~\cite{Deligne1980} and uniform Betti complexity~\cite[Theorem~6.8, Proposition~6.24, Proposition~7.18]{SFFK2023}, it suffices to prove $\Hom_{\pi_1}(\mathcal{K}_a^{\mathrm{top}}, T_{t_3}^* \mathcal{K}_b^{\mathrm{top}}) = 0$ for all $(t_1, t_2, t_3) \in (\F_p^*)^3$, i.e.\ that no irreducible summands $M \subset \mathcal{K}_a^{\mathrm{top}}$ and $N \subset \mathcal{K}_b^{\mathrm{top}}$ satisfy $M \cong T_{t_3}^* N$. Set $r := t_2 / t_1 \in \F_p^*$.
+
+First, we derive the exact local monodromy of $\mathcal{K}_a^{\mathrm{top}}$ at $w_0 = -t_2$ whenever $r \notin \{0, -1\}$ (in particular for $r = 1/2$ and $r = 1$, where $1 + r \in \{3/2, 2\} \not\equiv 0 \pmod p$ for $p > 3$):
+\begin{enumerate}
+  \item $f_2 = \mathbf{L} T_{t_1} f_1$ at $w = -t_1$ is $(\text{lisse}) \oplus (\mathcal{K}l_3(-A_1/(w+t_1)) \otimes \text{tame})$ with $A_1 = t_1^2$ ($A_1^{1/4} = \zeta_3\sqrt{t_1}$) by Lemma~\ref{lem:L-recursion}(A), with zero nontrivial tame monodromy.
+  \item $T_{t_2} f_2$ shifts $-t_1$ to $w_0 = -(t_1 + t_2) \neq 0$, preserving $A_1 = t_1^2$ (note $-(t_1+t_2) \neq -t_2$). Applying Lemma~\ref{lem:L-recursion}(B) at $w_0 = -(t_1 + t_2)$ gives $f_3|_{I_{-(t_1+t_2)}}$ with non-lisse amplitudes $A_2 = (\zeta_1\sqrt{t_1}\sqrt{1+r} + \zeta_3\sqrt{t_1})^4$ (absorbing $\sqrt{-1} = i$ into $\zeta_1^4 = 1$). Notice $A_2 \neq 0$ on every branch for both $r = 1$ ($2 \not\equiv \pm 1 \pmod p$ for $p > 3$) and $r = 1/2$ ($3/2 \not\equiv \pm 1 \pmod p$ for $p > 5$), so $f_3|_{I_{-(t_1+t_2)}}$ has zero nontrivial tame monodromy!
+  \item $h_a^{\mathbf{L}} = T_{-t_1} f_3$ shifts $-(t_1 + t_2)$ to $w_0 = -t_2$ (distinct from $+t_1$ and $t_1 - t_2$ for $r \in \{1/2, 1\}$, $p > 3$), preserving $A_2$. Applying Lemma~\ref{lem:L-recursion}(B) at $w_0 = -t_2$ yields $\mathcal{K}_a^{\mathrm{top}}|_{I_{-t_2}}$ whose every non-lisse summand has amplitude $A_3 = C_{\mathrm{IIb}}^4$, where
+  \begin{equation}\label{eq:CIIb-exact}
+    C_{\mathrm{IIb}} \;=\; \sqrt{t_1}\Bigl(\zeta_1\sqrt{1 + r} + \zeta_2\sqrt{r} + \zeta_3\Bigr)
+    \qquad (\zeta_1^4 = \zeta_2^4 = \zeta_3^4 = 1).
+  \end{equation}
+\end{enumerate}
+Eliminating $\sqrt{1+r}, \sqrt{r}$ over $\Q(i)[r]$ shows that $C_{\mathrm{IIb}} = 0$ occurs for $r \notin \{0, -1\}$ if and only if $P_1(r) := r^2 + r + 1 \equiv 0 \pmod{p}$, while $(C_{\mathrm{IIb}}/\sqrt{t_1})^4 = 1$ occurs for $r \notin \{0, -1\}$ if and only if $P_2(r) \equiv 0 \pmod{p}$, where $P_2(r)$ is the degree-$13$ polynomial (satisfying $P_2(-1-r) = -P_2(r)$)
+\begin{align*}
+  P_2(r) := \;&(2r+1)(16r-9)(16r+25)(4r^2+4r+9)(4r^2+4r+25) \\
+              &\times (64r^2+64r+25)(16r^4+32r^3-8r^2-24r+25).
+\end{align*}
+
+Suppose now for contradiction that $M \subset \mathcal{K}_a^{\mathrm{top}}$ and $N \subset \mathcal{K}_b^{\mathrm{top}}$ satisfy $M \cong T_{t_3}^* N$. By Proposition~\ref{prop:unip4}(2)--(3), for \emph{every} $r \in \F_p^*$ both $M|_{I_0}$ and $N|_{I_0}$ are \emph{non-lisse}. Setting $w = 0$ gives $N|_{I_{+t_3}} \cong M|_{I_0}$ (so $+t_3 \in \Sing \setminus \{0\}$), and setting $w = -t_3$ gives $M|_{I_{-t_3}} \cong N|_{I_0}$ (so $-t_3 \in \Sing \setminus \{0\}$). Hence both $+t_3$ and $-t_3$ lie in $S_{\neq 0} := \{+t_1, -t_2, t_1 - t_2\} \setminus \{0\}$.
+
+\medskip\noindent\textbf{Case 1: $t_1 \neq t_2$ ($r \neq 1$).}
+Here $S_{\neq 0} = t_1\{1, -r, 1 - r\}$, and testing all $3 \times 3$ pairs $u + v = 0$ with $u, v \in \{1, -r, 1 - r\}$ for $r \notin \{0, 1\}$ ($p > 2$) leaves precisely two ratios:
+\begin{itemize}
+  \item \textbf{Subcase 1a: $r = 2$ ($t_2 = 2t_1$), $t_3 = \pm t_1$.} Since $r = 2 \neq -1$ for $p > 3$, $\Sing(T_{2t_1} f_2) \subseteq \{-2t_1, -3t_1\}$ omits $0$, so Proposition~\ref{prop:unip4}(2) shows $f_3|_{I_0}$ is purely tame; thus $h_a^{\mathbf{L}} = T_{-t_1} f_3$ is purely tame at $w_0 = +t_1$ (distinct from $-2t_1, -t_1$ for $p > 3$). By Lemma~\ref{lem:L-recursion}(A), both $\mathcal{K}_a^{\mathrm{top}}|_{I_{+t_1}}$ and $\mathcal{K}_b^{\mathrm{top}}|_{I_{+t_1}}$ are $(\text{lisse}) \oplus (\text{pure wild slope } 1/3)$ with zero nontrivial tame ramification. Matching $M|_{I_0} \cong N|_{I_{+t_1}}$ (if $t_3 = +t_1$) or $N|_{I_0} \cong M|_{I_{+t_1}}$ (if $t_3 = -t_1$) contradicts Proposition~\ref{prop:unip4}(2) (pure nontrivial tame at $w = 0$).
+  \item \textbf{Subcase 1b: $r = 1/2$ ($t_2 = t_1/2$), $t_3 = \pm t_1/2$.} At $w_0 = -t_2 = -t_1/2$, we have $P_1(1/2) = 7/4 \not\equiv 0 \pmod{p}$ for all $p > 7$, so $C_{\mathrm{IIb}} \neq 0$ on every branch of~\eqref{eq:CIIb-exact}. Hence by Lemma~\ref{lem:L-recursion}(B), both $\mathcal{K}_a^{\mathrm{top}}|_{I_{-t_1/2}}$ and $\mathcal{K}_b^{\mathrm{top}}|_{I_{-t_1/2}}$ are $(\text{lisse}) \oplus (\text{pure wild slope } 1/3)$ with zero nontrivial tame ramification. Matching $N|_{I_0} \cong M|_{I_{-t_1/2}}$ (if $t_3 = +t_1/2$) or $M|_{I_0} \cong N|_{I_{-t_1/2}}$ (if $t_3 = -t_1/2$) again contradicts Proposition~\ref{prop:unip4}(2).
+\end{itemize}
+
+\medskip\noindent\textbf{Case 2: $t_1 = t_2$ ($r = 1$).}
+Here $S_{\neq 0} = \{+t_1, -t_1\}$, forcing $t_3 = \pm t_1$. Regardless of the sign of $t_3$, either $N|_{I_0} \cong M|_{I_{-t_1}}$ (if $t_3 = +t_1$) or $M|_{I_0} \cong N|_{I_{-t_1}}$ (if $t_3 = -t_1$) matches a non-lisse summand at $w = 0$ to a non-lisse summand at $w = -t_1$ (with uniformizer derivative $+1$ under translation $w \mapsto w - t_1$). By Proposition~\ref{prop:unip4}(3), every indecomposable summand at $w = 0$ is either tame ($\Unip_{2,3,4}$) or wild slope $1/3$ of the form $\mathcal{K}l_3(-t_1^2/w) \otimes \text{tame}$ (amplitude $A_0 = +t_1^2$). By~\eqref{eq:CIIb-exact} and Lemma~\ref{lem:L-recursion}(B), every non-lisse summand at $w = -t_1$ has amplitude $A_3 = C_{\mathrm{IIb}}^4 = t_1^2(\zeta_1\sqrt{2} + \zeta_2 + \zeta_3)^4$. Matching $w = 0$ to $w = -t_1$ therefore forces either $C_{\mathrm{IIb}} = 0$ (to match a tame $\Unip_{2,3,4}$ summand) or $C_{\mathrm{IIb}}^4 = +t_1^2$ (to match $\mathcal{K}l_3(-t_1^2/w)$), i.e.\ $p \mid P_1(1)\,P_2(1)$. Evaluating all factors at $r = 1$ gives $P_1(1) = 3$ and
+\[
+  (3,\; 7,\; 41,\; 17,\; 33 = 3\cdot 11,\; 153 = 3^2\cdot 17,\; 41),
+\]
+whose prime divisors are $\{3, 7, 11, 17, 41\}$. For every prime $p > 41$, this is impossible! Combining Cases~1 and~2 proves~\eqref{eq:C3-bound} with zero exceptions.
+\end{proof}
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:Hm}}{4} (1D \texorpdfstring{$T_\nu$}{Tnu} Operator \texorpdfstring{$A^3 B$}{A3B} and 265-Bit Enclosures)}
+
+\subsection{1D \texorpdfstring{$A^3 B$}{A3B} operator \texorpdfstring{$q$}{q}-van der Corput reduction, CRT averaging, and the 10D polytope}
+
+By Theorem~\ref{thm:unip4}(1), for any squarefree $x^\delta$-smooth modulus $q = \mathfrak{m}/(q_0 g)$, define the composite kernel $\mathbf{B}_q := \bigotimes_{p \mid q} \mathbf{B}_p$ under the Chinese Remainder Theorem identification $\Z/q\Z \cong \prod_{p \mid q} \F_p$ (so that $F_- D_q^{(h,\nu)} F_-^*$ factors prime-by-prime via~\eqref{eq:unitary-fact}). The off-diagonal incidence operator $G_W - G_0$ of~\cite[Section~8]{AstraSharifi2026P3} then reduces to bounding $\max_{\nu \neq 0} \|T_\nu\|_\op$, where $(T_\nu)_{a,b} := W_1(\nu(a - b))(\mathbf{B}_q)_{a,b}$ is a one-dimensional banded matrix of bandwidth $E_1 = \Delta_1 / (w_1 t q_0)$ (Fourier completion length $H_1 = q/E_1 \sim x^{D_{\mathrm{gap}}}$, $D_{\mathrm{gap}} := \log_x q - \log_x E_1$). Note that the zero-mode/row terms $B_1, B_2 \le x^{1/2 + 16\omega + 6\delta - 2\gamma}$ in~\cite[Equations~(8.15), (8.22)--(8.23)]{AstraSharifi2026P3} already cover the diagonal $\nu = 0$ contribution for all $\gamma > \frac{1}{4} + 8\omega + 3\delta$.
+
+Factor $q = q_1 q_2 q_3 q_4$ greedily with $q_j \sim x^{a_j}$ ($j = 1, 2, 3$ within $x^{-\delta}$ of target, $q_4 \sim x^{a_4}$ within $x^{3\delta}$). Applying three steps of operator Cauchy--Schwarz ($A^3$, using the CRT factorization of $\mathbf{B}_q$ and $\sum_{r \bmod q_1} U_r (\mathbf{B}_{q_1}\mathbf{B}_{q_1}^*) U_r^* = q_1 \operatorname{Diag}((\mathbf{B}_{q_1}\mathbf{B}_{q_1}^*)_{a,a}) \preceq 49^{\omega(q_1)} q_1^4 I = q_1^{4+o(1)} I$) produces outer differencing variables $1 \le |h_j| \le L_j := H_1 / q_j$ ($j = 1, 2, 3$, with $h_j = 0$ giving the three diagonal terms $q_j / H_1$) and reduces the non-diagonal contribution to the single-variable completion sum over $q_4$ of $h \mapsto U_h C^{(3)}_{q_4}(t_1, t_2, t_3) U_h^*$ ($t_j = h_j q_j$). Because the $u$-th Fourier mode of $h \mapsto U_h C^{(3)}_{q_4} U_h^*$ is supported on the single diagonal $a - b \equiv u \pmod{q_4}$, its operator norm equals $q_4 \max_{a-b \equiv u} |C^{(3)}_{a,b}(t_1, t_2, t_3; q_4)|$.
+
+\medskip\noindent\textbf{Composite CRT averaging over $q' \mid h_1 h_2 h_3$:}
+Write $q_4 = \prod_{q' \mid q_4} q'$ (squarefree and coprime to $q_1 q_2 q_3$, so $q' \mid t_j \iff q' \mid h_j$). By CRT multiplicativity, $C^{(3)}_{a,b}(t_1, t_2, t_3; q_4) = \prod_{q' \mid q_4} C^{(3)}_{a,b}(t_1', t_2', t_3'; q')$. Whenever $q' \nmid h_1 h_2 h_3$, Theorem~\ref{thm:unip4}(3) gives $|C^{(3)}(\cdot; q')| \le C_3 (q')^{11.5}$; whenever $q' \mid h_1 h_2 h_3$, Lemma~\ref{lem:Dp-decomp}(2) gives the trivial bound $\le 7^8 (q')^{12}$ (losing $(q')^{1/2}$), while the condition $q' \mid h_j$ with $1 \le |h_j| \le L_j$ restricts the $h_j$-sum to at most $2 L_j / q'$ of the $2 L_j$ integers (empty if $q' > L_j$), saving at least $1/q'$ in the outer average! Averaging over $1 \le |h_j| \le L_j$ ($j = 1, 2, 3$) yields the Euler product
+\[
+  \frac{1}{8 L_1 L_2 L_3} \sum_{\substack{1 \le |h_j| \le L_j \\ j = 1,2,3}}
+  \max_{a, b} \bigl|C^{(3)}_{a, b}(h_1 q_1, h_2 q_2, h_3 q_3; q_4)\bigr|
+  \;\le\; q_4^{11.5} \prod_{q' \mid q_4} \left(C_3 + \frac{3 \cdot 7^8}{(q')^{1/2}}\right)
+  \;=\; q_4^{11.5 + o(1)},
+\]
+preserving the full $q_4^{-1/2}$ saving on all squarefree composite $q_4$.
+
+In logarithmic exponents, this yields
+\[
+  \log_x\!\left(\frac{\|T_\nu\|_\op}{q^{3/2}}\right)
+  \;\le\; \max\!\left(
+    \frac{a_1 - D_{\mathrm{gap}}}{2},\;
+    \frac{a_2 - D_{\mathrm{gap}}}{4},\;
+    \frac{a_3 - D_{\mathrm{gap}}}{8},\;
+    -\frac{a_4}{16},\;
+    \frac{\frac{1}{2}(a_4 + 3\delta) - D_{\mathrm{gap}}}{8}
+  \right) + o(1).
+\]
+For every $0 \le \log_x E_1 \le \log_x q$ (so $0 \le D_{\mathrm{gap}} \le \log_x q$), optimizing $(a_1, a_2, a_3, a_4) \ge 0$ with $\sum a_j = \log_x q$ gives the exact feasible saving
+\[
+  \eta_{\mathrm{opt}} \;=\; \max\!\left(0,\; \min\!\left(\frac{5 D_{\mathrm{gap}} - \log_x q}{30},\; \frac{D_{\mathrm{gap}}}{16}\right)\right)
+\]
+(with smoothness penalty at most $\frac{3}{16}\delta$), splitting cleanly into Cone~1 ($\eta_1 = (5 D_{\mathrm{gap}} - \log_x q)/30$, where $17\log_x q \le 25\log_x E_1$) and Cone~2 ($\eta_2 = D_{\mathrm{gap}}/16$, where $17\log_x q > 25\log_x E_1$; if $\eta_1 < 0$, the unimproved bound $B_{\mathrm{old}} = B_{\mathrm{cone1}} + \eta_1 < B_{\mathrm{cone1}} < 0$ already saves power).
+
+In the full ten-dimensional coordinates $(\gamma, \omega, q_0, v_0, s_H, s_D, s_m, w_1, t, g)$ of~\cite[Section~8]{AstraSharifi2026P3} with eight nonnegative slacks $q_0, v_0, s_H, s_D, s_m, w_1, t, g \ge 0$ (retaining the favorable $g^{-3/2}$ factor from $q^{3/2} = (\mathfrak{m}/(q_0 g))^{3/2}$ in~\cite[Equation~(8.15)]{AstraSharifi2026P3}, and even discarding the extra favorable $t^{-1}$), where
+\begin{align*}
+  \log_x q &= 1 - 2\gamma + 16\omega - 2q_0 - v_0 - 4s_H - s_m - g, \\
+  \log_x E_1 &= \gamma - 8\omega - q_0 + 2s_H + s_D - w_1 - t, \\
+  B_{\mathrm{old}} &= \frac{3}{2} - 5\gamma + 40\omega - 3q_0 - \frac{5}{2}v_0 - 10s_H - s_D - \frac{3}{2}s_m - \frac{3}{2}g,
+\end{align*}
+subtracting $\eta_1$ and $\eta_2$ gives identically:
+\begin{align*}
+  B_{\mathrm{cone1}}
+  &= \frac{41}{30} - \frac{137}{30}\gamma + \frac{548}{15}\omega - \frac{29}{10}q_0 - \frac{71}{30}v_0 - \frac{137}{15}s_H - \frac{5}{6}s_D - \frac{41}{30}s_m - \frac{1}{6}w_1 - \frac{1}{6}t - \frac{41}{30}g, \\
+  B_{\mathrm{cone2}}
+  &= \frac{23}{16} - \frac{77}{16}\gamma + \frac{77}{2}\omega - \frac{47}{16}q_0 - \frac{39}{16}v_0 - \frac{77}{8}s_H - \frac{15}{16}s_D - \frac{23}{16}s_m - \frac{1}{16}w_1 - \frac{1}{16}t - \frac{23}{16}g.
+\end{align*}
+Every single one of the eight slack coefficients in \emph{both} $B_{\mathrm{cone1}}$ and $B_{\mathrm{cone2}}$ is strictly negative! Setting $B_{\mathrm{cone1}} < 0$ at zero slacks gives $\gamma > \frac{41}{137} + 8\omega$ ($\beta^* = 41/55$), and throughout $\gamma \ge \frac{41}{137} + 8\omega$ we simultaneously have
+\[
+  B_{\mathrm{cone2}} \;\le\; \frac{23}{16} - \frac{77}{16}\cdot\frac{41}{137} \;=\; -\frac{3}{1096} \;<\; 0
+\]
+(and when $w_1 = t = g = 0$, Cone~2 is strictly empty with $17 - 59\cdot\frac{41}{137} = -\frac{90}{137} < 0$). Finally, the combined smoothness $\delta$-coefficient is $(16 + \frac{3}{16})/(137/30) = \frac{3885}{1096} < 4$, justifying the conservative margin $\gamma > \frac{41}{137} + 8\omega + 4\delta$ in~\eqref{eq:inc-type2-new}.
+
+\subsection{Pure primes, Zero-A4 \texorpdfstring{$H_m$}{Hm}, and With-A4 \texorpdfstring{$H_m$}{Hm} 265-bit enclosures}
+
+For pure primes, intersecting~\eqref{eq:inc-type2-new} with $\gamma < 2/5$ gives $\omega < (\frac{2}{5} - \frac{41}{137})/8 = \frac{69}{5480}$, whence $\theta_{\mathrm{pure}} = \frac{1}{2} + 2\omega = \frac{1439}{2740} = 0.52518248\ldots > 21/40$. For the Harman minorant with Hypothesis~A4 ($c < \frac{7}{15} - \frac{56}{15}\omega - \frac{4}{15}\delta$), intersecting $a < c$ gives $\omega < (7 - 15\cdot\frac{41}{137})/176 = \frac{43}{3014}$, whence $\theta_H = \frac{1}{2} + 2\omega = \frac{1593}{3014} = 0.52853351\ldots > 93/176$ and $\gamma_H = \frac{623}{1507}$.
+
+For bounded gaps between $m$ primes, we invoke the parametric Harman minorant~\cite[Theorem~11.1]{AstraSharifi2026P3} followed by the five-prime addback~\cite[Sections~4.2--4.5]{AstraSharifi2026P1} and Baker--Irving/Stadlmann transfer~\cite{BakerIrving2017,Stadlmann2025}, yielding
+\[
+  H_m \;\ll_{\varepsilon_{\mathrm{BI}}}\; \exp\!\left( \frac{2(1 + \varepsilon_{\mathrm{BI}})}{(\theta - \varepsilon_{\mathrm{BI}})(1 - \kappa_{\mathrm{true}}(a))}\,m \right),
+  \qquad
+  \kappa_{\mathrm{true}}(a) = 6 u^4 \int_{P_E} \frac{\dd z_1 \dd z_2 \dd z_3 \dd z_4}{\prod_{i=1}^5 (1/5 + u z_i)}
+\]
+($u = a - 2/5$), where $P_E$ is triangulated into three $4$-simplices of exact volumes $125/5184$, $625/20736$, $625/6912$ (sum $125/864$). As noted explicitly in~\cite[Proposition~10.1]{AstraSharifi2026P3}, replacing Hypothesis~A4 by Polymath8a's published Type~III bound~\cite[Theorem~2.8(v) and Definition~2.6(iii)]{Polymath8a2014}, $\sigma = \frac{1}{2} - c > \frac{1}{18} + \frac{28}{9}\omega + \frac{2}{9}\delta$ (with $\omega < 1/12$, $72\omega + 24\delta < 1$), eliminates Hypothesis~A4 completely.
+
+We evaluate $\kappa_{\mathrm{true}}(a)$ via exact rational Dirichlet moments up to degree $D = 24$ and $265$-bit interval arithmetic (\texttt{mpmath.iv}, $80$ decimal digits) with strict outward rounding at three rational parameter points (with $h = 9/20$, $\delta_0 = 10^{-8}$, $\varepsilon_{\mathrm{BI}} = 10^{-7}$):
+\begin{enumerate}
+  \item \textbf{Zero-A4 Baseline ($c_0 = 3/10$, Polymath8a Type~III):} $\omega = \frac{12999}{10^6}$, $\theta = \frac{262999}{500000} = 0.525998$, $a = \frac{80799}{200000}$, $c = \frac{403999}{10^6}$, $I = \frac{34101}{10^5}$. All $18$ exact $\Q$ margins (Table~\ref{tab:hm-3pts}) and all ordering/addback guards hold strictly (min margin $37/12500000$). Degree-$24$ tail $T_{24} \le 2.72 \times 10^{-31}$ gives $\kappa_{\mathrm{true}}(a) \in [6.91126025440575988, 6.91126025440575989] \times 10^{-7}$ and
+  \[
+    C \;\in\; [3.802299557190521896,\; 3.802299557190521897] \;<\; 3.80230.
+  \]
+  \item \textbf{Zero-A4 + Theorem~\ref{thm:unip4} ($c_0 = 41/137$, Polymath8a Type~III):} $\omega = \frac{2613}{200000}$, $\theta = \frac{52613}{100000} = 0.52613$, $a = \frac{403793}{10^6}$, $c = \frac{100949}{250000}$, $I = \frac{34147}{10^5}$. All $18$ exact $\Q$ margins hold strictly (min margin $799/450000000$). Degree-$24$ tail $T_{24} \le 7.41 \times 10^{-32}$ gives $\kappa_{\mathrm{true}}(a) \in [5.61580920024408240, 5.61580920024408241] \times 10^{-7}$ and
+  \[
+    C \;\in\; [3.801345111088693327,\; 3.801345111088693328] \;<\; 3.80135.
+  \]
+  \item \textbf{With-A4 + Theorem~\ref{thm:unip4} ($c_0 = 41/137$, Hypothesis~A4 Type~III):} $\omega = \frac{7133}{500000}$, $\theta = \frac{132133}{250000} = 0.528532$, $a = \frac{206701}{500000}$, $c = \frac{82681}{200000}$, $I = \frac{34987}{10^5}$. All $18$ exact $\Q$ margins hold strictly (min margin $3/10^6$). Degree-$24$ tail $T_{24} \le 4.25 \times 10^{-18}$ gives $\kappa_{\mathrm{true}}(a) \in [0.000087725823873452582257, 0.000087725823873452582723]$ and
+  \[
+    C \;\in\; [3.784399138553953546,\; 3.784399138553953547] \;<\; 3.78440.
+  \]
+\end{enumerate}
+This completes the proof of Theorem~\ref{thm:Hm}. \qed
+
+\begin{table}[t]
+\centering
+\caption{Exact rational verification of all $18$ Section-12/Appendix-B margins across all three parameter points of Theorem~\ref{thm:Hm} ($h = 9/20$, $\delta_0 = 10^{-8}$, $\varepsilon_{\mathrm{BI}} = 10^{-7}$), generated programmatically in lowest terms from the verified JSON certificate. Row~4 uses Polymath8a~\cite[Theorem~2.8(v)]{Polymath8a2014} ($\frac{4}{9} - \frac{28}{9}\omega - \frac{2}{9}\delta_0 - c$) on Columns~1--2 and Hypothesis~A4 ($8 - 5(\frac{3}{2}c - \frac{1}{2}) - 14\theta - 2\delta_0$) on Column~3.}
+\label{tab:hm-3pts}
+\scriptsize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Constraint & Zero-A4 Baseline & Zero-A4 + Thm.~\ref{thm:unip4} & With-A4 + Thm.~\ref{thm:unip4} \\
+\midrule
+$I - \frac{1}{4} - 7\omega - 2\delta_0$ & $849/50000000$ & $749/50000000$ & $399/50000000$ \\
+$c - a$ & $1/250000$ & $3/1000000$ & $3/1000000$ \\
+$a - c_0 - 8\omega - 4\delta_0$ & $37/12500000$ & $309/107031250$ & $13313/3425000000$ \\
+Type~III (Polymath8a / A4) & $1849/450000000$ & $799/450000000$ & $181/12500000$ \\
+$h - (\frac{1}{4} + 14\omega + 4\delta_0)$ & $450349/25000000$ & $427249/25000000$ & $6899/25000000$ \\
+$4 - 3I - 7a$ & $29801/200000$ & $149039/1000000$ & $884/15625$ \\
+$a - 12\omega - 6\delta_0$ & $12400347/50000000$ & $12350647/50000000$ & $12110497/50000000$ \\
+$a - 16\omega - 7\delta_0$ & $19601093/100000000$ & $19475293/100000000$ & $18514593/100000000$ \\
+$\frac{1}{2} - 2\omega - h$ & $12001/500000$ & $2387/100000$ & $5367/250000$ \\
+$1 - 2h - 4\omega - 2\delta_0$ & $2400199/50000000$ & $2386999/50000000$ & $2146799/50000000$ \\
+$1 - 68\omega - 14\delta_0$ & $5803393/50000000$ & $5578993/50000000$ & $1495593/50000000$ \\
+$1 - 64\omega - 16\delta_0$ & $1050399/6250000$ & $1023999/6250000$ & $543599/6250000$ \\
+$2 - 112\omega - 41\delta_0$ & $54411159/100000000$ & $53671959/100000000$ & $40220759/100000000$ \\
+$2 - 2I - 3a$ & $21199/200000$ & $105681/1000000$ & $30027/500000$ \\
+$2I + a - 1$ & $17203/200000$ & $86733/1000000$ & $56571/500000$ \\
+$1 - \theta - a$ & $70007/1000000$ & $70077/1000000$ & $29033/500000$ \\
+$a - 2/5$ & $799/200000$ & $3793/1000000$ & $6701/500000$ \\
+$5/12 - a$ & $7603/600000$ & $38621/3000000$ & $4897/1500000$ \\
+\midrule
+Certified $C$ ($\varepsilon_{\mathrm{BI}} = 10^{-7}$) & $\le 3.8022995572$ & $\le 3.8013451111$ & $\le 3.7843991386$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:barriers}}{5} (Structural Barriers for \texorpdfstring{$H_1 \le 176$}{H1 <= 176})}
+
+\begin{proof}[Proof of Theorem~\ref{thm:barriers}]
+\textbf{Part~(a):} Under the conjectural square-root limit $\|T_\nu\|_\op \ll E_1^{1/2} q = q^{3/2}\cdot (E_1 / q)^{1/2}$, the saving over $q^{3/2}$ is $\frac{1}{2}D_{\mathrm{gap}} = \frac{1}{2}(m_{\mathrm{mod}} - \Delta_1)$ (at $w_1 = t = g = 0$, $q_0 = 0$ in $q/E_1$). Subtracting $\frac{1}{2}(m_{\mathrm{mod}} - \Delta_1)$ from $B_{\mathrm{old}}$ in the seven-dimensional coordinates $(\gamma, \omega, q_0, v_0, s_H, s_D, s_m)$ yields
+\begin{align*}
+  B_{S_\infty}
+  &\;=\; \left(\frac{3}{2} - \frac{1}{2}\right)
+  + \left(-5 + \frac{3}{2}\right)\gamma
+  + \left(40 - 12\right)\omega
+  - \frac{5}{2}q_0 - 2v_0 - 7s_H - \frac{1}{2}s_D - s_m \\
+  &\;=\; 1 - \frac{7}{2}\gamma + 28\omega - \frac{5}{2}q_0 - 2v_0 - 7s_H - \frac{1}{2}s_D - s_m.
+\end{align*}
+All five slack coefficients are strictly negative, so the zero-slack vertex $\gamma > 2/7 + 8\omega$ ($\beta^* = 2/3$) is exact. Intersecting with $\gamma < 2/5$ gives $\theta_{\mathrm{pure}} = \frac{1}{2} + 2(\frac{2}{5} - \frac{2}{7})/8 = 37/70$, while intersecting with Hypothesis~A4 ($c < \frac{7}{15} - \frac{56}{15}\omega$) gives $\omega < (7 - 15\cdot\frac{2}{7})/176 = 19/1232$ and $\theta_H = 327/616 = 0.53084415\ldots$, falling short of the $\theta \approx 0.53204$ benchmark threshold for $\mathrm{DHL}[38, 2]$ by $1151/962500 > 0$.
+
+\textbf{Part~(b):} For fixed $F$, the functional $c \mapsto \frac{\sum_{i=1}^k c_i J_i(F)}{I(F)}$ is linear in $c \in \R^k$. Taking the supremum over $F$ therefore yields a \emph{convex} function $\Phi(c) := \sup_F \frac{\sum c_i J_i(F)}{I(F)}$ on the conflict polytope $P(G) := \{c \in [0, 1]^k : c_i + c_j \le 1\;\forall (i,j) \in G\}$. Because the edge-incidence matrix of any bipartite graph $G$ is totally unimodular, every extreme point of $P(G)$ is integral ($c \in \{0, 1\}^k$, i.e.\ the indicator of an independent set of $G$). Since a convex function on a compact polytope attains its maximum at an extreme point, $\max_{c \in P(G)} \Phi(c)$ is achieved on an independent set of size at most $k - 1$, which cannot strictly beat $\mathrm{DHL}[k-1, 2]$. Direct prime-by-prime checking confirms that the minimal admissible tuples of sizes $38, 39, 40$ (diameters $176, 182, 186$) have bad-pair conflict graphs $\{(0,38)\}$ ($39 \to 180$), $\{(0,37), (0,38)\}$ ($39 \to 176$), and $\{(0,39)\}$ ($40 \to 184$), all of which are bipartite.
+
+By contrast, retaining unit weights $c_i \equiv 1$ and evaluating the Maynard--Tao functional with an explicit pair-exclusion subtraction
+\[
+  \sum_{n \sim X} \left(\sum_{i=1}^k 1_{\PP}(n + h_i) - 1 - \sum_{(i,j)\in G} 1_{\PP}(n + h_i)1_{\PP}(n + h_j)\right) \left(\sum_{d_i \mid n+h_i} \lambda_{d_1,\dots,d_k}\right)^2
+\]
+avoids the linear polytope altogether. Bounding each bad pair $1_{\PP}(n + h_i) 1_{\PP}(n + h_j)$ from above by a two-dimensional Selberg sieve of dynamic level $R_2(s) = X^{1/2-\varepsilon} / R^s$ (where $R = X^{\theta/2}$ and $R^s = \prod_{\ell} d_\ell$, with $s \in [0, 1]$ after squaring) incurs an $O(1)$ upper-bound penalty factor $2(\log R / \log R_2(s))^2 = 2\bigl(\frac{\theta/2}{1/2 - (\theta/2)s}\bigr)^2$ on the $(i, j)$-diagonal integral rather than a vanishing $O(1/\log X)$ term, allowing non-symmetric sign-changing profiles $F$ that suppress mass near $t_i = t_j = 0$ to bypass the bipartite extreme-point barrier.
+\end{proof}
+
+\begin{remark}[Honest status of $H_1$ and exploratory quadratic pair-exclusion]\label{rem:H1}
+Neither unconditional $H_1 < 186$ nor conditional-on-A4 $H_1 < 180$ is claimed here. Uncertified exploratory numerical optimization of the quadratic pair-exclusion functional in Theorem~\ref{thm:barriers}(b) on the Polymath8b simplex suggests effective tuple sizes near $k_{\mathrm{eff}} \approx 38.42$ for $39 \to 180$ and $k_{\mathrm{eff}} \approx 39.42$ for $40 \to 184$ (above $k - 1$), but turning this into a rigorous unconditional improvement below $H_1 \le 186$ would require rebuilding the full multi-hundred-integral fragment sieve and overcoming a remaining tuple-size shortfall (our Zero-A4 Harman-minorant parameter point $\theta = 0.52613$ in Theorem~\ref{thm:Hm}(a)—while pure primes achieve $\theta_{\mathrm{pure}} = 1439/2740 \approx 0.52518$—improves~\cite{OpenAI2026}'s $0.52500$ level by $+0.00113$, roughly $0.33$ tuples against $\approx 0.58$ tuples needed for $40 \to 184$). On the conditional side, Theorem~\ref{thm:Hm}(b) improves $\theta_H$ by $+0.000125$, whereas Theorem~\ref{thm:barriers}(a) shows that reaching the empirical $\mathrm{DHL}[38, 2]$ calibration threshold $\theta \approx 0.53204$ for $H_1 \le 176$ requires breaking either four-cycle Type~III or the $k = 38$ sieve.
+\end{remark}
+
+\section{Independent Zero-Solver Verification and Negative Controls}
+
+All rational identities, live finite-field checks, and degree-$24$, $265$-bit interval enclosures in Theorems~\ref{thm:parity}--\ref{thm:barriers} are independently re-verified by \texttt{scripts/verify\_records.py}, using solely the Python standard library (\texttt{fractions.Fraction}, \texttt{cmath}, \texttt{math}) and \texttt{mpmath} (zero external LP solvers, zero \texttt{numpy}/\texttt{scipy}/\texttt{sympy}, and zero Python \texttt{assert} statements, verified by AST inspection and immune to \texttt{PYTHONOPTIMIZE=1} / \texttt{python3 -O}). In under $0.5$ seconds, the script independently verifies: all $4$ vertices of $W_2$, $3$ vertices and Maynard Lemma~20.7 intervals of $T_3$, $5$ vertices and exact areas/gaps/bases of $\mathcal{P}_3$, and the $(4/7, 4/7)$ coincidences of Theorem~\ref{thm:diag47}; live finite-field verification of~\eqref{eq:unitary-fact} at both $(h, \nu) = (0, 1)$ and nontrivial $(h, \nu) = (2, 3)$, together with $\mathbf{D}_p = \mathbf{L} - \mathbf{T}_{\mathrm{diag}} + \mathbf{R}_0$, $\|\mathbf{T}_{\mathrm{diag}}\|_\op \le 2p$, and $\widehat{k}(s) = \Kl_4(-s)$ across $p \in \{7, 11, 13\}$, plus self-contained Lemma~3.1--3.2 bounds ($\|\mathbf{D}_p\|_\op \le 7p^{3/2}$), $\mathrm{SL}_2$ Clebsch--Gordan blocks $\{2, 3, 4\}$, the Case~1 ($r \neq 1$) $3 \times 3$ scan $\{1/2, 2\}$, $P_1, P_2$ symmetry, and $p_0 = 41$ in Theorem~\ref{thm:unip4}; the exact $10$-dimensional continuous $\Q$ polytope (both Cone~1 and Cone~2 with all $8$ slack coefficients $\le 0$), $3$-simplex $4 \times 4$ determinants of $P_E$, $3 \times 18$ strict $\Q$ margins (matching Table~\ref{tab:hm-3pts} cell-for-cell), all ordering/addback guards, and strict directional outward containment of all three degree-$24$, $265$-bit \texttt{mpmath.iv} enclosures in Theorem~\ref{thm:Hm}; and the $7$-dimensional $S_\infty$ no-go vector plus prime-by-prime admissibility and bipartite conflict graphs of $t_{38}, t_{39}, t_{40}$ in Theorem~\ref{thm:barriers}.
+
+Running \texttt{--negative-controls} executes $10$ targeted mathematical tamper attacks and verifies that every attack raises an explicit \texttt{RuntimeError} and exits non-zero: (NC1) pushing $V_4$ past $22u + 19v = 23$ (violating Maynard's $Q_{2,\mathrm{hi}}$); (NC2) claiming gap $26/100 > 1/4$; (NC3) tampering with area $197/21560$; (NC4) injecting a lisse $\Unip_1$ block at $w = 0$; (NC5) claiming $p_0 = 37 < 41$; (NC6) falsifying the 10D Cone-2 bound $-3/1096$; (NC7--NC8) understating $C_{\mathrm{hi}}$ by $10^{-18}$ on the Zero-A4 and With-A4 Theorem~\ref{thm:Hm} bounds; (NC9) violating Polymath8a's Type~III inequality; and (NC10) falsifying the $S_\infty$ shortfall below the $H_1 \le 176$ benchmark.
+
+\begin{thebibliography}{99}
+
+\bibitem{AbbesSaito2010}
+A.~Abbes and T.~Saito,
+\emph{Local Fourier transform and epsilon factors},
+Compos.\ Math.\ \textbf{146} (2010), no.~6, 1507--1551 (\nolinkurl{doi:10.1112/S0010437X09004631}).
+
+\bibitem{AllahyarYianni2026}
+S.~Allahyar and T.~Yianni,
+\emph{Infinitely many small prime gaps of $180$ or less},
+preprint, Zenodo \texttt{24430219}, November 22, 2026.
+
+\bibitem{BakerIrving2017}
+R.~C.~Baker and A.~J.~Irving,
+\emph{Bounded intervals containing many primes},
+Math.\ Z.\ \textbf{286} (2017), no.~3--4, 821--841.
+
+\bibitem{BFI1986}
+E.~Bombieri, J.~B.~Friedlander, and H.~Iwaniec,
+\emph{Primes in arithmetic progressions to large moduli},
+Acta Math.\ \textbf{156} (1986), no.~3--4, 203--251.
+
+\bibitem{Daley2026a}
+B.~Daley,
+\emph{Unconditional localization of twin-prime parity defects and improved bounded gaps between many primes},
+unrefereed companion preprint, GitHub repo \nolinkurl{brian-egra/twin-parity-and-Hm-2026}, commit \texttt{5652e4f}, December~2, 2026.
+
+\bibitem{Deligne1980}
+P.~Deligne,
+\emph{La conjecture de Weil.~II},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{52} (1980), 137--252.
+
+\bibitem{DeshouillersIwaniec1982}
+J.-M.~Deshouillers and H.~Iwaniec,
+\emph{Kloosterman sums and Fourier coefficients of cusp forms},
+Invent.\ Math.\ \textbf{70} (1982), 219--288.
+
+\bibitem{Fu2010}
+L.~Fu,
+\emph{Calculation of $\ell$-adic local Fourier transformations},
+Manuscripta Math.\ \textbf{133} (2010), no.~3--4, 409--464 (\nolinkurl{doi:10.1007/s00229-010-0377-x}).
+
+\bibitem{Giraudin2026}
+D.~N.~Giraudin,
+\emph{A sharper Type~I/II estimate for primes in arithmetic progressions to smooth moduli, and $H_m \ll e^{3.8043 m}$},
+preprint, \texttt{hexagon:2611.00072v1}, November 4, 2026.
+
+\bibitem{AstraSharifi2026P1}
+GPT-6 Astra (OpenAI), prompted by R.~Sharifi,
+\emph{A fixed-profile proof for prime gaps of at most $182$},
+expository bundle, September 18, 2026 (repository revision October 3, 2026),
+\url{https://www.math.ucla.edu/~sharifi/AI/prime_gaps_182_expository_bundle.pdf}.
+
+\bibitem{AstraSharifi2026P3}
+GPT-6 Astra (OpenAI), prompted by R.~Sharifi,
+\emph{Incidence operators and intervals containing many primes},
+companion preprint in the expository bundle, September 18, 2026 (repository revision October 3, 2026).
+
+\bibitem{AstraSharifi2026P4}
+GPT-6 Astra (OpenAI), prompted by R.~Sharifi,
+\emph{Kloosterman correlations with finitely many exceptional Fourier frequencies},
+companion preprint in the expository bundle, September 18, 2026 (repository revision October 3, 2026).
+
+\bibitem{HeathBrown1982}
+D.~R.~Heath-Brown,
+\emph{Prime numbers in short intervals and a generalized Vaughan identity},
+Canad.\ J.\ Math.\ \textbf{34} (1982), no.~6, 1365--1377.
+
+\bibitem{Katz1988}
+N.~M.~Katz,
+\emph{Gauss Sums, Kloosterman Sums, and Monodromy Groups},
+Annals of Mathematics Studies, vol.~116, Princeton University Press, 1988.
+
+\bibitem{Katz1990}
+N.~M.~Katz,
+\emph{Exponential Sums and Differential Equations},
+Annals of Mathematics Studies, vol.~124, Princeton University Press, 1990.
+
+\bibitem{Laumon1987}
+G.~Laumon,
+\emph{Transformation de Fourier, constantes d'\'equations fonctionnelles et conjecture de Weil},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{65} (1987), 131--210.
+
+\bibitem{Maynard2025}
+J.~Maynard,
+\emph{Primes in arithmetic progressions to large moduli~I: Fixed residue classes},
+Mem.\ Amer.\ Math.\ Soc.\ \textbf{306} (2025), no.~1544 (\texttt{arXiv:2006.06572}).
+
+\bibitem{OpenAI2026}
+OpenAI,
+\emph{Improved short gaps between primes},
+preprint, August 30, 2026.
+
+\bibitem{Polymath8a2014}
+D.~H.~J.~Polymath,
+\emph{New equidistribution estimates of Zhang type},
+Algebra Number Theory \textbf{8} (2014), no.~9, 2067--2199.
+
+\bibitem{Pouly2026}
+B.~Pouly,
+\emph{Critical divisor weights and the localisation of parity defects},
+preprint, November 28, 2026 (\texttt{hexagon:2611.01206v1}).
+
+\bibitem{SFFK2023}
+W.~Sawin, A.~Forey, J.~Fres\'an, and E.~Kowalski,
+\emph{Quantitative sheaf theory},
+J.\ Amer.\ Math.\ Soc.\ \textbf{36} (2023), no.~3, 653--726 (\texttt{arXiv:2101.00635}).
+
+\bibitem{Stadlmann2025}
+J.~Stadlmann,
+\emph{On primes in arithmetic progressions and bounded gaps between many primes},
+Adv.\ Math.\ \textbf{468} (2025), article~110190 (\texttt{arXiv:2309.00425}).
+
+\end{thebibliography}
+
+\end{document}

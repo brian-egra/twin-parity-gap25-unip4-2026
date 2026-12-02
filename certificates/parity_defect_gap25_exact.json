@@ -1,0 +1,200 @@
+{
+  "schema_version": "2.0",
+  "date": "2026-12-02",
+  "theorem_1_two_sided_parity_localization": {
+    "status": "100% UNCONDITIONAL (classical published Weil Type I, BFI 1986 Thm. 5* / Maynard 2025 Lemma 8.5, Maynard 2025 Mem. AMS 306 Lemmas 20.4-20.7, plus unrefereed companion preprint Daley 2026a for 2a + 5b >= 4)",
+    "region_P3_definition": "2a + 5b >= 4 AND (7(a+b) >= 8 OR (11a + 2b >= 7 AND 22a + 19b >= 23)), where a = min(x,y), b = max(x,y) in [1/2, 1]^2",
+    "intermediate_wedge_W2_vertices": [
+      {
+        "name": "W2_1",
+        "u": "1/2",
+        "v": "3/5",
+        "u_plus_v": "11/10",
+        "margin_4_minus_5u_minus_2v": "3/10",
+        "margin_2_minus_u_minus_2v": "3/10",
+        "margin_20_minus_19u_minus_16v": "9/10",
+        "margin_8_minus_7u_minus_7v": "3/10",
+        "margin_7_minus_11u_minus_2v": "3/10"
+      },
+      {
+        "name": "W2_2",
+        "u": "1/2",
+        "v": "9/14",
+        "u_plus_v": "8/7",
+        "margin_4_minus_5u_minus_2v": "3/14",
+        "margin_2_minus_u_minus_2v": "3/14",
+        "margin_20_minus_19u_minus_16v": "3/14",
+        "margin_8_minus_7u_minus_7v": "0",
+        "margin_7_minus_11u_minus_2v": "3/14"
+      },
+      {
+        "name": "W2_3",
+        "u": "11/21",
+        "v": "13/21",
+        "u_plus_v": "8/7",
+        "margin_4_minus_5u_minus_2v": "1/7",
+        "margin_2_minus_u_minus_2v": "5/21",
+        "margin_20_minus_19u_minus_16v": "1/7",
+        "margin_8_minus_7u_minus_7v": "0",
+        "margin_7_minus_11u_minus_2v": "0"
+      },
+      {
+        "name": "W2_4",
+        "u": "9/17",
+        "v": "10/17",
+        "u_plus_v": "19/17",
+        "margin_4_minus_5u_minus_2v": "3/17",
+        "margin_2_minus_u_minus_2v": "5/17",
+        "margin_20_minus_19u_minus_16v": "9/17",
+        "margin_8_minus_7u_minus_7v": "3/17",
+        "margin_7_minus_11u_minus_2v": "0"
+      }
+    ],
+    "two_sided_triangle_T3_vertices": [
+      {
+        "name": "T3_1",
+        "u": "9/17",
+        "v": "10/17",
+        "u_plus_v": "19/17",
+        "margin_8_minus_7u_minus_7v": "3/17",
+        "margin_4_minus_5u_minus_2v": "3/17",
+        "margin_4_minus_3u_minus_4v": "1/17",
+        "margin_20_minus_22u_minus_13v": "12/17",
+        "margin_23_minus_22u_minus_19v": "3/17",
+        "M2_max": "0",
+        "Q2_lo": "0",
+        "Q2_min": "2/17",
+        "Q2_max": "2/17",
+        "Q2_hi": "3/17"
+      },
+      {
+        "name": "T3_2",
+        "u": "29/55",
+        "v": "3/5",
+        "u_plus_v": "62/55",
+        "margin_8_minus_7u_minus_7v": "6/55",
+        "margin_4_minus_5u_minus_2v": "9/55",
+        "margin_4_minus_3u_minus_4v": "1/55",
+        "margin_20_minus_22u_minus_13v": "3/5",
+        "margin_23_minus_22u_minus_19v": "0",
+        "M2_max": "1/55",
+        "Q2_lo": "0",
+        "Q2_min": "1/10",
+        "Q2_max": "7/55",
+        "Q2_hi": "7/55"
+      },
+      {
+        "name": "T3_3",
+        "u": "13/24",
+        "v": "7/12",
+        "u_plus_v": "9/8",
+        "margin_8_minus_7u_minus_7v": "1/8",
+        "margin_4_minus_5u_minus_2v": "1/8",
+        "margin_4_minus_3u_minus_4v": "1/24",
+        "margin_20_minus_22u_minus_13v": "1/2",
+        "margin_23_minus_22u_minus_19v": "0",
+        "M2_max": "0",
+        "Q2_lo": "1/24",
+        "Q2_min": "1/8",
+        "Q2_max": "1/8",
+        "Q2_hi": "1/8"
+      }
+    ],
+    "P3_boundary_vertices": [
+      {
+        "name": "V1",
+        "u": "1/2",
+        "v": "9/14",
+        "u_plus_v": "8/7",
+        "product_1mu_1mv": "5/28"
+      },
+      {
+        "name": "V2",
+        "u": "11/21",
+        "v": "13/21",
+        "u_plus_v": "8/7",
+        "product_1mu_1mv": "80/441"
+      },
+      {
+        "name": "V3",
+        "u": "29/55",
+        "v": "3/5",
+        "u_plus_v": "62/55",
+        "product_1mu_1mv": "52/275"
+      },
+      {
+        "name": "V4",
+        "u": "13/24",
+        "v": "7/12",
+        "u_plus_v": "9/8",
+        "product_1mu_1mv": "55/288"
+      },
+      {
+        "name": "V5",
+        "u": "4/7",
+        "v": "4/7",
+        "u_plus_v": "8/7",
+        "product_1mu_1mv": "9/49"
+      }
+    ],
+    "corollaries": {
+      "edge_vertex": [
+        "1/2",
+        "9/14"
+      ],
+      "widely_unequal_Lambda_j_base": "5/14",
+      "diagonal_vertex": [
+        "4/7",
+        "4/7"
+      ],
+      "min_x_plus_y_on_P3": "9/8",
+      "min_x_plus_y_attained_at": [
+        "13/24",
+        "7/12"
+      ],
+      "diagonal_laplace_decay_rate": "9/8",
+      "reflection_separation_gap": "1/4",
+      "opposite_sign_criterion_rate": "7/8",
+      "equal_order_Lambda_j_base": "55/288",
+      "equal_order_Lambda_j_attained_at": [
+        "13/24",
+        "7/12"
+      ],
+      "reflection_gap_relative_gain_over_Pouly": "5/8",
+      "excluded_area_Pouly": "1/312",
+      "excluded_area_P1_Daley2026a": "1/140",
+      "excluded_area_P2_single_sided": "15/1666",
+      "excluded_area_P3_two_sided": "197/21560",
+      "area_ratio_P3_over_Pouly": "7683/2695"
+    }
+  },
+  "theorem_2_diagonal_4_7_obstruction": {
+    "status": "100% UNCONDITIONAL",
+    "diagonal_point": [
+      "4/7",
+      "4/7"
+    ],
+    "A_lower_BFI": "1/7",
+    "B_upper_BFI": "2/7",
+    "two_A_equals_B": true,
+    "type_I_cutoff": "3/7",
+    "three_B_minus_v": "2/7",
+    "surviving_heath_brown_families": [
+      {
+        "smooth_factors": [
+          "3/7"
+        ],
+        "cofactor_M": "1/7",
+        "description": "Single smooth factor at Type I boundary"
+      },
+      {
+        "smooth_factors": [
+          "2/7",
+          "2/7"
+        ],
+        "cofactor_M": "0",
+        "description": "Dyadically restricted shifted ternary divisor correlation d_3(n) d_3(n+2)"
+      }
+    ]
+  }
+}

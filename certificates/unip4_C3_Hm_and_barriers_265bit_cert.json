@@ -1,0 +1,577 @@
+{
+  "schema_version": "2.0",
+  "date": "2026-12-02",
+  "theorem_3_unitary_and_zero_exception_C3": {
+    "status": "100% UNCONDITIONAL PUBLISHED SHEAF THEORY ONLY (ZERO EXCEPTIONS, explicit p_0 = 41)",
+    "unitary_factorization_identity": "F_- D_p^{(h,nu)} F_-^* = U_{-h/nu} P_{nu^2}^* B_p P_{nu^2} U_{-h/nu}^* with (P_lambda)_{a,b} = delta_{b, lambda*a}",
+    "elementary_bounds_self_contained": {
+      "B_col0_L2_bound_factor": 2,
+      "L_op_norm_bound_factor": 4,
+      "D_minus_L_op_norm_bound_factor": 4,
+      "D_op_norm_bound_factor": 7,
+      "a0_b0_C3_constant": 1647086,
+      "step2_two_term_telescope_L2_factor": 44,
+      "step2_two_term_telescope_C2_constant": 2860,
+      "four_term_telescope_L2_factor": 2860,
+      "four_term_telescope_C3_constant": 7599020,
+      "s0_constant_sheaf_C3_constant": 16384
+    },
+    "dual_I0_monodromy": {
+      "Unip4_tensor_Unip1_blocks": [
+        4
+      ],
+      "Unip4_tensor_Unip2_blocks": [
+        5,
+        3
+      ],
+      "FT_0_to_inf_blocks_at_w0_r_ne_1": [
+        2,
+        3,
+        4
+      ],
+      "zero_lisse_Unip1_at_w0_all_r": true,
+      "r1_w0_additional_wild_slope": "1/3 with A_0 = +t_1^2 (from GOS with sw_0)",
+      "monodromy_weight_drop_bound": "I_0-invariants sit in weight <= 10 < 12; inverse FT constant sheaf has weight <= 8 < 11"
+    },
+    "case1_r_ne_1_3x3_survivors_r": [
+      "1/2",
+      "2"
+    ],
+    "P1_factors_coeffs": [
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "P2_factors_coeffs": [
+      [
+        2,
+        1
+      ],
+      [
+        16,
+        -9
+      ],
+      [
+        16,
+        25
+      ],
+      [
+        4,
+        4,
+        9
+      ],
+      [
+        4,
+        4,
+        25
+      ],
+      [
+        64,
+        64,
+        25
+      ],
+      [
+        16,
+        32,
+        -8,
+        -24,
+        25
+      ]
+    ],
+    "deg_P1": 2,
+    "deg_P2": 13,
+    "explicit_prime_threshold_p0": 41,
+    "r1_exceptional_primes": [
+      3,
+      7,
+      11,
+      17,
+      41
+    ],
+    "r2_exceptional_primes": [
+      3
+    ],
+    "r12_exceptional_primes": [
+      7
+    ]
+  },
+  "theorem_4_smooth_moduli_and_Hm": {
+    "ten_D_continuous_polytope": {
+      "variables": [
+        "gamma",
+        "omega",
+        "q_0",
+        "v_0",
+        "s_H",
+        "s_D",
+        "s_m",
+        "w_1",
+        "t",
+        "g"
+      ],
+      "q_log_c": "1",
+      "q_log_v": [
+        "-2",
+        "16",
+        "-2",
+        "-1",
+        "-4",
+        "0",
+        "-1",
+        "0",
+        "0",
+        "-1"
+      ],
+      "E1_log_c": "0",
+      "E1_log_v": [
+        "1",
+        "-8",
+        "-1",
+        "0",
+        "2",
+        "1",
+        "0",
+        "-1",
+        "-1",
+        "0"
+      ],
+      "B_old_c": "3/2",
+      "B_old_v": [
+        "-5",
+        "40",
+        "-3",
+        "-5/2",
+        "-10",
+        "-1",
+        "-3/2",
+        "0",
+        "0",
+        "-3/2"
+      ],
+      "B_cone1_c": "41/30",
+      "B_cone1_v": [
+        "-137/30",
+        "548/15",
+        "-29/10",
+        "-71/30",
+        "-137/15",
+        "-5/6",
+        "-41/30",
+        "-1/6",
+        "-1/6",
+        "-41/30"
+      ],
+      "B_cone2_c": "23/16",
+      "B_cone2_v": [
+        "-77/16",
+        "77/2",
+        "-47/16",
+        "-39/16",
+        "-77/8",
+        "-15/16",
+        "-23/16",
+        "-1/16",
+        "-1/16",
+        "-23/16"
+      ],
+      "c0_type2": "41/137",
+      "omega_slope": "8",
+      "beta_star": "41/55",
+      "cone2_max_at_boundary_10D": "-3/1096",
+      "cone2_7D_zero_w1tg_margin": "-90/137",
+      "delta_smooth_coeff_exact": "3885/1096",
+      "delta_smooth_coeff_conservative": "4",
+      "theta_pure_exact": "1439/2740",
+      "theta_H_withA4_exact": "1593/3014",
+      "gamma_H_withA4_exact": "623/1507"
+    },
+    "polytope_PE_vertices_scaled_12": [
+      [
+        -4,
+        -4,
+        -4,
+        -4
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        6,
+        -9,
+        -9
+      ],
+      [
+        6,
+        6,
+        -4,
+        -4
+      ],
+      [
+        6,
+        6,
+        6,
+        -24
+      ],
+      [
+        6,
+        6,
+        6,
+        -9
+      ],
+      [
+        16,
+        -4,
+        -4,
+        -4
+      ]
+    ],
+    "triangulation_simplices": [
+      {
+        "name": "Sigma_1",
+        "vertices": [
+          0,
+          1,
+          3,
+          5,
+          6
+        ],
+        "volume": "125/5184"
+      },
+      {
+        "name": "Sigma_2",
+        "vertices": [
+          0,
+          2,
+          3,
+          5,
+          6
+        ],
+        "volume": "625/20736"
+      },
+      {
+        "name": "Sigma_3",
+        "vertices": [
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "volume": "625/6912"
+      }
+    ],
+    "total_polytope_volume": "125/864",
+    "moment_expansion_degree": 24,
+    "certified_Hm_points": [
+      {
+        "name": "ZeroA4_Baseline_Incidence_Polymath8a",
+        "regime": "Zero Hypothesis A4 (published Polymath8a Thm. 2.8(v) Type III + unrefereed Sept 2026 UCLA bundle Paper 3 Incidence Type II & Thm. 11.1 + Paper 1 5-prime addback)",
+        "uses_Hypothesis_A4": false,
+        "type3_kind": "Polymath8a_Thm2.8v",
+        "c0_type2": "3/10",
+        "omega": "12999/1000000",
+        "theta": "262999/500000",
+        "theta_retreat": "5259979/10000000",
+        "a": "80799/200000",
+        "c": "403999/1000000",
+        "I": "34101/100000",
+        "h_hand": "9/20",
+        "delta0": "1/100000000",
+        "eps_BI": "1/10000000",
+        "min_margin_exact": "37/12500000",
+        "margins_exact": {
+          "S12_I_minus_typeI": "849/50000000",
+          "S12_c_minus_a": "1/250000",
+          "S12_typeII_inc_margin": "37/12500000",
+          "Polymath8a_TypeIII_published": "1849/450000000",
+          "S12_handoff_h_margin": "450349/25000000",
+          "S12_harman_4_3I_7a": "29801/200000",
+          "AppB_a_12w_6d": "12400347/50000000",
+          "AppB_a_16w_7d": "19601093/100000000",
+          "AppB_half_2w_h": "12001/500000",
+          "AppB_1_2h_4w_2d": "2400199/50000000",
+          "AppB_1_68w_14d": "5803393/50000000",
+          "AppB_1_64w_16d": "1050399/6250000",
+          "AppB_2_112w_41d": "54411159/100000000",
+          "AppB_2_2I_3a": "21199/200000",
+          "AppB_2I_a_1": "17203/200000",
+          "AppB_1_theta_a": "70007/1000000",
+          "P1_a_gt_2_5": "799/200000",
+          "P1_a_lt_5_12": "7603/600000"
+        },
+        "max_T24_tail_upper": "1e-26",
+        "weighted_kappa_width_upper": "1e-32",
+        "kappa_lo": "6.91126025440575988E-7",
+        "kappa_hi": "6.91126025440575989E-7",
+        "C_lo": "3.802299557190521896",
+        "C_hi": "3.802299557190521897",
+        "headline_bound": "3.80230"
+      },
+      {
+        "name": "ZeroA4_Theorem3_1DTnu_Polymath8a",
+        "regime": "Zero Hypothesis A4 (Theorem 3 1D T_nu A^3 B + published Polymath8a Thm. 2.8(v) Type III + unrefereed Sept 2026 UCLA bundle Paper 3 transfer & Thm. 11.1 + Paper 1 5-prime addback)",
+        "uses_Hypothesis_A4": false,
+        "type3_kind": "Polymath8a_Thm2.8v",
+        "c0_type2": "41/137",
+        "omega": "2613/200000",
+        "theta": "52613/100000",
+        "theta_retreat": "5261299/10000000",
+        "a": "403793/1000000",
+        "c": "100949/250000",
+        "I": "34147/100000",
+        "h_hand": "9/20",
+        "delta0": "1/100000000",
+        "eps_BI": "1/10000000",
+        "min_margin_exact": "799/450000000",
+        "margins_exact": {
+          "S12_I_minus_typeI": "749/50000000",
+          "S12_c_minus_a": "3/1000000",
+          "S12_typeII_inc_margin": "309/107031250",
+          "Polymath8a_TypeIII_published": "799/450000000",
+          "S12_handoff_h_margin": "427249/25000000",
+          "S12_harman_4_3I_7a": "149039/1000000",
+          "AppB_a_12w_6d": "12350647/50000000",
+          "AppB_a_16w_7d": "19475293/100000000",
+          "AppB_half_2w_h": "2387/100000",
+          "AppB_1_2h_4w_2d": "2386999/50000000",
+          "AppB_1_68w_14d": "5578993/50000000",
+          "AppB_1_64w_16d": "1023999/6250000",
+          "AppB_2_112w_41d": "53671959/100000000",
+          "AppB_2_2I_3a": "105681/1000000",
+          "AppB_2I_a_1": "86733/1000000",
+          "AppB_1_theta_a": "70077/1000000",
+          "P1_a_gt_2_5": "3793/1000000",
+          "P1_a_lt_5_12": "38621/3000000"
+        },
+        "max_T24_tail_upper": "1e-26",
+        "weighted_kappa_width_upper": "1e-32",
+        "kappa_lo": "5.61580920024408240E-7",
+        "kappa_hi": "5.61580920024408241E-7",
+        "C_lo": "3.801345111088693327",
+        "C_hi": "3.801345111088693328",
+        "headline_bound": "3.80135"
+      },
+      {
+        "name": "WithA4_Theorem3_1DTnu_FourCycle",
+        "regime": "Conditional on Hypothesis A4 + unrefereed Sept 2026 UCLA bundle (Theorem 3 1D T_nu A^3 B + Hypothesis A4 Type III + Paper 3 transfer & Thm. 11.1 + Paper 1 5-prime addback)",
+        "uses_Hypothesis_A4": true,
+        "type3_kind": "Hypothesis_A4",
+        "c0_type2": "41/137",
+        "omega": "7133/500000",
+        "theta": "132133/250000",
+        "theta_retreat": "5285319/10000000",
+        "a": "206701/500000",
+        "c": "82681/200000",
+        "I": "34987/100000",
+        "h_hand": "9/20",
+        "delta0": "1/100000000",
+        "eps_BI": "1/10000000",
+        "min_margin_exact": "3/1000000",
+        "margins_exact": {
+          "S12_I_minus_typeI": "399/50000000",
+          "S12_c_minus_a": "3/1000000",
+          "S12_typeII_inc_margin": "13313/3425000000",
+          "S12_typeIII_4cyc_margin": "181/12500000",
+          "S12_handoff_h_margin": "6899/25000000",
+          "S12_harman_4_3I_7a": "884/15625",
+          "AppB_a_12w_6d": "12110497/50000000",
+          "AppB_a_16w_7d": "18514593/100000000",
+          "AppB_half_2w_h": "5367/250000",
+          "AppB_1_2h_4w_2d": "2146799/50000000",
+          "AppB_1_68w_14d": "1495593/50000000",
+          "AppB_1_64w_16d": "543599/6250000",
+          "AppB_2_112w_41d": "40220759/100000000",
+          "AppB_2_2I_3a": "30027/500000",
+          "AppB_2I_a_1": "56571/500000",
+          "AppB_1_theta_a": "29033/500000",
+          "P1_a_gt_2_5": "6701/500000",
+          "P1_a_lt_5_12": "4897/1500000"
+        },
+        "max_T24_tail_upper": "1e-17",
+        "weighted_kappa_width_upper": "1e-21",
+        "kappa_lo": "0.000087725823873452582257",
+        "kappa_hi": "0.000087725823873452582723",
+        "C_lo": "3.784399138553953546",
+        "C_hi": "3.784399138553953547",
+        "headline_bound": "3.78440"
+      }
+    ]
+  },
+  "theorem_5_H1_176_structural_barriers": {
+    "part_a_7D_Sinf_nogo": {
+      "B_Sinf_c": "1",
+      "B_Sinf_v": [
+        "-7/2",
+        "28",
+        "-5/2",
+        "-2",
+        "-7",
+        "-1/2",
+        "-1"
+      ],
+      "beta_star_Sinf": "2/3",
+      "c0_Sinf": "2/7",
+      "theta_pure_Sinf": "37/70",
+      "theta_H_Sinf": "327/616",
+      "benchmark_H1_176_theta": "53204/100000",
+      "shortfall_below_176": "1151/962500"
+    },
+    "part_b_sieve_conflict_graphs": {
+      "admissible_tuples": {
+        "t38_176": [
+          0,
+          8,
+          14,
+          18,
+          20,
+          24,
+          30,
+          36,
+          38,
+          44,
+          48,
+          56,
+          60,
+          66,
+          74,
+          78,
+          80,
+          86,
+          90,
+          98,
+          104,
+          108,
+          114,
+          120,
+          126,
+          128,
+          134,
+          140,
+          144,
+          146,
+          150,
+          156,
+          158,
+          164,
+          168,
+          170,
+          174,
+          176
+        ],
+        "t39_182": [
+          0,
+          6,
+          14,
+          20,
+          24,
+          26,
+          30,
+          36,
+          42,
+          44,
+          50,
+          54,
+          62,
+          66,
+          72,
+          80,
+          84,
+          86,
+          92,
+          96,
+          104,
+          110,
+          114,
+          120,
+          126,
+          132,
+          134,
+          140,
+          146,
+          150,
+          152,
+          156,
+          162,
+          164,
+          170,
+          174,
+          176,
+          180,
+          182
+        ],
+        "t40_186": [
+          0,
+          4,
+          10,
+          18,
+          24,
+          28,
+          30,
+          34,
+          40,
+          46,
+          48,
+          54,
+          58,
+          66,
+          70,
+          76,
+          84,
+          88,
+          90,
+          96,
+          100,
+          108,
+          114,
+          118,
+          124,
+          130,
+          136,
+          138,
+          144,
+          150,
+          154,
+          156,
+          160,
+          166,
+          168,
+          174,
+          178,
+          180,
+          184,
+          186
+        ]
+      },
+      "conflict_graphs": {
+        "t39_target_180": [
+          [
+            0,
+            38
+          ]
+        ],
+        "t39_target_176": [
+          [
+            0,
+            37
+          ],
+          [
+            0,
+            38
+          ]
+        ],
+        "t40_target_184": [
+          [
+            0,
+            39
+          ]
+        ]
+      }
+    }
+  }
+}
